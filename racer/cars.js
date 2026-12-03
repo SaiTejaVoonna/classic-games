@@ -98,16 +98,22 @@ function pod(c,acc,brake){ // futuristic van pod: tall, big glass, vertical ligh
  s+=plate(-29);
  s+=tyrePair('pod','#aab4cb');
  return s;}
-function truck(c,acc,brake){ // autonomous cargo truck: container with edge LEDs
- const lit=brake?'#ff6a7a':'#ff3a52', cont=lin([[0,'#f4f7fc'],[.5,'#cfd6e4'],[1,'#8a93a8']]), cb=carbon();
- let s=underglow(acc)+mir(`<rect x="36" y="-62" width="18" height="26" rx="7" fill="#101319"/><rect x="36" y="-92" width="18" height="26" rx="7" fill="#0e1015" opacity=".9"/>`);
- s+=`<rect x="-46" y="-34" width="92" height="12" rx="3" fill="${cb}"/>`;
- s+=`<rect x="-52" y="-176" width="104" height="146" rx="8" fill="${cont}"/><rect x="-52" y="-176" width="104" height="12" rx="6" fill="#fff"/><rect x="-52" y="-176" width="10" height="146" fill="#7b869e" opacity=".5"/><rect x="42" y="-176" width="10" height="146" fill="#7b869e" opacity=".5"/>`;
- s+=`<line x1="0" y1="-164" x2="0" y2="-36" stroke="#7b869e" stroke-width="1.6"/>`+[-130,-100,-70].map(y=>`<rect x="-44" y="${y}" width="88" height="1.2" fill="#8a93a8" opacity=".5"/>`).join('');
- s+=`<rect x="-52" y="-176" width="104" height="146" rx="8" fill="none" stroke="${acc}" stroke-width="1.8" opacity=".9"/>`;
- s+=`<rect x="-52" y="-176" width="104" height="146" rx="8" fill="none" stroke="${acc}" stroke-width="5" opacity=".35" filter="url(#bl2)"/>`;
- s+=`<rect x="-44" y="-110" width="88" height="10" fill="${c}"/><rect x="-44" y="-96" width="88" height="3" fill="#fff"/>`;
- s+=mir(`<path d="M44,-46 L50,-45 L50,-38 L40,-37Z" fill="${lit}"/><rect x="-46" y="-45" width="8" height="8" fill="${lit}" opacity="0"/>`)+glowLine(-41,-46,46,1.8,lit,'#ffe3e7')+plate(-29);
+function truck(c,acc,brake){ // box truck seen from behind and a little above: roof, swing doors with lock rods, bumper bar, mud flaps
+ const lit=brake?'#ff6a7a':'#ff3a52', cont=lin([[0,'#f2f4f8'],[.55,'#d9dee8'],[1,'#a9b1c2']]), side=lin([[0,'#c3cad8'],[1,'#7f889c']]), cb=carbon();
+ let s=underglow(acc);
+ s+=`<path d="M-50,-176 L-43,-188 L43,-188 L50,-176Z" fill="#f7f9fc"/><path d="M-43,-188 L43,-188 L44,-186 L-44,-186Z" fill="#fff"/>`; // the roof, seen from above
+ s+=mir(`<path d="M50,-176 L55,-170 L55,-42 L50,-36Z" fill="${side}"/>`); // the sides turning away give it depth
+ s+=`<rect x="-50" y="-176" width="100" height="140" rx="3" fill="${cont}"/>`;
+ s+=[-160,-140,-120,-100,-80,-60].map(y=>`<rect x="-48" y="${y}" width="96" height="1.4" fill="#8a93a8" opacity=".35"/>`).join(''); // ribs in the doors
+ s+=`<rect x="-50" y="-176" width="100" height="5" fill="#b9c0ce"/><rect x="-50" y="-41" width="100" height="5" fill="#9aa2b4"/>`; // header and sill
+ s+=`<rect x="-1" y="-171" width="2" height="130" fill="#7b869e"/>`; // the seam between the two doors
+ s+=[-30,-12,12,30].map(x=>`<rect x="${x-1.2}" y="-170" width="2.4" height="128" rx="1" fill="#9aa3b6"/><rect x="${x-3.5}" y="-110" width="7" height="4" rx="1" fill="#6d7790"/>`).join(''); // lock rods and handles
+ s+=mir(`<rect x="46" y="-160" width="4" height="10" fill="#6d7790"/><rect x="46" y="-110" width="4" height="10" fill="#6d7790"/><rect x="46" y="-60" width="4" height="10" fill="#6d7790"/>`); // hinges
+ s+=`<rect x="-48" y="-150" width="96" height="16" fill="${c}"/><rect x="-48" y="-133" width="96" height="2.5" fill="${shade(c,-.3)}"/><circle cx="0" cy="-142" r="5" fill="#fff" opacity=".85"/>`; // the company stripe
+ s+=`<rect x="-52" y="-36" width="104" height="8" fill="${cb}"/>`; // chassis
+ s+=mir(`<rect x="34" y="-36" width="16" height="26" rx="2" fill="#15171d"/>`); // mud flaps behind the wheels
+ s+=`<rect x="-40" y="-22" width="80" height="6" rx="1" fill="#3a3f4c"/>`+[...Array(8)].map((_,i)=>`<rect x="${-40+i*10}" y="-22" width="5" height="6" fill="${i%2?'#ffffff':'#e0303a'}" opacity=".85"/>`).join(''); // the reflective under-run bar
+ s+=mir(`<rect x="38" y="-48" width="10" height="9" rx="2" fill="${lit}"/><rect x="38" y="-48" width="10" height="3" fill="#ffd9de" opacity=".7"/><rect x="28" y="-46" width="8" height="6" rx="1.5" fill="#ffb000" opacity=".85"/>`)+plate(-33);
  s+=tyrePair('truck','#aab4cb');
  return s;}
 

@@ -76,3 +76,16 @@ It will be anime-inspired, flat and painterly, not hand-painted film quality.
 6. **One hero at a time:** a timing rule so set pieces never overlap.
 7. **Sound to match:** wind through fields, surf at the pier, a faint fairground tune at the wheel, the train on its track passing in 3D.
 8. **Final pass:** all tests once, docs, one link for a full playtest.
+
+## Follow-up: haze, a steady view, and moments that move
+
+Built after a playtest screenshot showed an empty haze band, a road that ended in a cut, and a world that jiggled.
+
+- **One draw distance, ended in haze**, the way old open-world games hid theirs: road, scenery, traffic, coins and hearts all stop at the same limit and fade in over the last 90 m. The road and its lines melt into the land's haze colour, so the road has no visible end.
+- **The haze band is filled**: rows of far trees and fields per chapter (blossom, dunes, orchard, pines, snowy pines, a low city), and open sea on the coast, so ships float on water.
+- **Crests**: when the road comes back into view over a hill, the world eases back in instead of popping up.
+- **A steadier view**: the camera rides a soft spring over the hills, the horizon eases instead of jumping with the hills ahead, the road width no longer changes with speed, and traffic is drawn between physics steps.
+- **Moments run in clock time** and leave the screen: geese fly out, the ship sails across, kites drift past to the sides, balloons rise away. Everything on the horizon slides with the bends as one.
+- **One hero at a time**: no stray balloon during the geese; the giant wheel appears only after the liner's moment, small in the haze, and grows from there. Train sounds with no train were removed.
+- **Moments redrawn**: a sand-funnel dust devil with dust at its foot, kites held by children, a rocking liner with a spreading wake and funnel smoke, a storm that strikes every second or two with a forked bolt, aurora as curtains of light, and big fireworks that read in daylight.
+- **Traffic**: no coloured underglow (it looked like floating), tail-light reflections lie flat on the road, brake lights only when braking, traffic keeps out of coin lanes, and a coin under a car is hidden. Coins turn slowly and never go edge-on. The box truck was redrawn with a roof, doors, lock rods, a stripe, mud flaps and an under-run bar. Your car is drawn a touch smaller with a soft shadow.

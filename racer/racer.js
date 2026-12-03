@@ -50,7 +50,7 @@
     { name: 'Sunset Coast', kit: 'handpan', bed: 'waves', life: ['gulls', 'bellbuoy', 'boathorn', 'balloon'], water: 1, balloon: 1, sky: ['#5a4fb5', '#ff7f6e', '#ffd09a'], sunX: .5, sunY: .86, sunC: '#fff0b8', ground: ['#e9c792', '#d7b07c'], road: '#4a4a62', edge: '#fbe3c6', line: '#fff0d6', fog: '#ffb08c',
       ridge: ['#7b5aa8', '#a7607e', '#2f7fb4'], mist: .55, night: 0, stars: 0, rain: 0, snow: 0, leaves: 0, petals: 0, aurora: 0, heat: 0, skyline: 0, wind: 1.4, tintC: '#ff8a50', tintA: .1,
       objs: ['palm', 'umbrella', 'palm', 'bush', 'umbrella', 'house', 'palm', 'lighthouse', 'rock'] },
-    { name: 'Dusk City', kit: 'electro-soft', bed: 'city', life: ['siren', 'cityhorns', 'plane', 'train'], sky: ['#1b2a5e', '#7a3d7a', '#ff9a6a'], sunX: .22, sunY: .9, sunC: '#ffcf9a', ground: ['#5b6272', '#4c5362'], road: '#2c3040', edge: '#9aa3c0', line: '#ffd98a', fog: '#a5527a',
+    { name: 'Dusk City', kit: 'electro-soft', bed: 'city', life: ['siren', 'cityhorns', 'plane'], sky: ['#1b2a5e', '#7a3d7a', '#ff9a6a'], sunX: .22, sunY: .9, sunC: '#ffcf9a', ground: ['#5b6272', '#4c5362'], road: '#2c3040', edge: '#9aa3c0', line: '#ffd98a', fog: '#a5527a',
       ridge: ['#4a3a70', '#33325e', '#26264a'], mist: .5, night: .6, stars: .4, rain: 0, snow: 0, leaves: 0, petals: 0, aurora: 0, heat: 0, skyline: 1, wind: .4, tintC: '#5a3a7a', tintA: .08,
       objs: ['tower', 'tower', 'lamp', 'tower', 'house', 'lamp', 'tower'] },
     { name: 'Neon Quarter', kit: 'electro', bed: 'rain', life: ['thunderfar', 'siren', 'raingust'], sky: ['#07031a', '#2a0f5e', '#ff4f9a'], sunX: .5, sunY: .95, sunC: '#ff6ec0', ground: ['#120d2a', '#0d0a20'], road: '#171a2c', edge: '#2c3a78', line: '#7fe3ff', fog: '#3b1a6a',
@@ -59,7 +59,7 @@
     { name: 'Storm Pass', kit: 'cinematic', bed: 'storm', life: ['raingust', 'tunnel'], lightning: 1, sky: ['#1a2230', '#3a4658', '#6a7a90'], sunX: .5, sunY: .9, sunC: '#9fb0c8', ground: ['#3a4f40', '#2f4235'], road: '#2a2f3a', edge: '#7d879a', line: '#c9d3e4', fog: '#56657c',
       ridge: ['#2c3748', '#27402f', '#1f3426'], mist: .7, night: .5, stars: 0, rain: 1, snow: 0, leaves: 0, petals: 0, aurora: 0, heat: 0, skyline: 0, wind: 3, tintC: '#102040', tintA: .12,
       objs: ['pine', 'pine', 'lamp', 'rock', 'pine', 'bush'] },
-    { name: 'Northern Lights', kit: 'pads', bed: 'snow', life: ['owl', 'windchimes', 'train'], sky: ['#02040d', '#0b1a3a', '#1d4a6a'], sunX: .2, sunY: .45, sunC: '#f4f1e0', ground: ['#2a4a6a', '#cfdcec'], road: '#2a3350', edge: '#cfe0ff', line: '#e8f1ff', fog: '#2a4a7a',
+    { name: 'Northern Lights', kit: 'pads', bed: 'snow', life: ['owl', 'windchimes'], sky: ['#02040d', '#0b1a3a', '#1d4a6a'], sunX: .2, sunY: .45, sunC: '#f4f1e0', ground: ['#2a4a6a', '#cfdcec'], road: '#2a3350', edge: '#cfe0ff', line: '#e8f1ff', fog: '#2a4a7a',
       ridge: ['#16264a', '#0f1c3a', '#0a1430'], mist: .5, night: 1, stars: 1, rain: 0, snow: 1, leaves: 0, petals: 0, aurora: 1, heat: 0, skyline: 0, wind: .8, tintC: '#103a7a', tintA: .1,
       objs: ['pinesnow', 'pinesnow', 'pinesnow', 'cabin', 'pinesnow'] },
     { name: 'Sunrise Coast', kit: 'epic', bed: 'waves', life: ['gulls', 'foghorn', 'balloon', 'fireworks'], water: 1, balloon: 1, sky: ['#4f9be8', '#ffbfa0', '#fff1c8'], sunX: .5, sunY: .62, sunC: '#fff2c0', ground: ['#efd3a2', '#e0bb88'], road: '#4d5068', edge: '#fff0dc', line: '#fff6e6', fog: '#ffd0b0',
@@ -147,7 +147,7 @@
   var maxLives = 3;
   var shieldT = 0;
   var flashT = 0;
-  var lightningT = 0;
+  var lightningT = 0, boltX = .5;
   var skyT = 0; // a faint distant flicker in the clouds
   var shake = 0;
   var lastChapter = -1;
@@ -265,7 +265,7 @@
 
   function reset(fromCheckpoint) {
     applyTrip();
-    keepOn = false; runMul = mul(); applyTrip(); dist = 0; speed = RAMP.v0 * mul(); lane = 0; laneV = 0; susp = { y: 0, v: 0 }; pitch = 0; roll = { y: 0, v: 0 }; camRoll = 0; camS = 0; prevS = null; laneTarget = 0; traffic = []; nextSpawn = 300; combo = 0; comboTimer = 0;
+    keepOn = false; runMul = mul(); applyTrip(); dist = 0; lastR = 0; speed = RAMP.v0 * mul(); lane = 0; laneV = 0; susp = { y: 0, v: 0 }; pitch = 0; roll = { y: 0, v: 0 }; camRoll = 0; camS = 0; prevS = null; laneTarget = 0; traffic = []; nextSpawn = 300; combo = 0; comboTimer = 0;
     score = 0; shake = 0; particles = []; lastChapter = -1; nearTimer = 0; shieldT = 0; flashT = 0; lives = maxLives; nextStop = 0; collected = {}; momentFx = {}; restCh = 0; saveT = 8; countT = 0;
     run = { near: 0, coins: 0, hits: 0 }; coinNote = 0; coinNoteT = 0; braking = false; paused = false; calmUntil = 0;
     if (fromCheckpoint) {
@@ -288,9 +288,11 @@
     n = Math.min(n, 2 - nb); if (n <= 0) return false; // always leave one lane open
     var lanes = [-1, 0, 1].filter(function (l) { return !busy[l]; });
     for (var i = 0; i < n; i++) {
-      var k = Math.floor(rand() * lanes.length);
-      var ln = lanes.splice(k, 1)[0];
       var kind = CAR_KINDS[Math.floor(rand() * CAR_KINDS.length)];
+      // where you will catch this car up: keep it out of a lane with coins there, if another lane is free
+      var vc = Math.min(speed * .95, speed * (d.vMin + d.vVar * .5)), meet = z + vc * Math.max(0, z - dist - PD) / Math.max(1, speed - vc), cl = coinLanes(meet - 30, meet + 20);
+      var clear = lanes.filter(function (l) { return !cl[l]; }), pick = clear.length ? clear : lanes;
+      var ln = pick[Math.floor(rand() * pick.length)]; lanes.splice(lanes.indexOf(ln), 1);
       // driver types: trucks keep slow and to their lane; sports cars drive faster and overtake when held up
       var persona = kind === 'truck' ? 'slow' : kind === 'sport' || rand() < .15 ? 'fast' : 'calm', pv = persona === 'slow' ? .9 : persona === 'fast' ? 1.12 : 1;
       traffic.push({ id: ++carId, z: z + i * 6 * rand(), lane: ln, laneF: ln, persona: persona, blockedT: 0, v: Math.min(speed * .95, speed * (d.vMin + rand() * d.vVar) * pv), kind: kind, col: CAR_COLS[Math.floor(rand() * CAR_COLS.length)], passed: false, minGap: 9, canLc: rand() < clamp((dist / journeyLen() - .12) * .7, 0, .35), lc: null });
@@ -300,6 +302,12 @@
 
   // Coins come in short lines, hearts are rare. Positions come from the road distance, so the
   // drawing and the pickup always agree.
+  // Which lanes have coins between z0 and z1: traffic keeps out of them, so collecting coins never means a crash.
+  function coinLanes(z0, z1) {
+    var out = {};
+    for (var cn = Math.floor((z0 - 80) / 90); cn <= Math.floor(z1 / 90); cn++) { var ck = coinChunk(cn); if (!ck || nearStop(ck.start)) continue; if (ck.start + (ck.count - 1) * 7 >= z0 && ck.start <= z1) out[ck.lane] = 1; }
+    return out;
+  }
   function coinChunk(cn) {
     if (rnd(cn, 72) < .35) return null;
     return { lane: Math.floor(rnd(cn, 71) * 3) - 1, count: 5 + Math.floor(rnd(cn, 73) * 3), start: cn * 90 + 20 };
@@ -327,6 +335,13 @@
 
   // ---------- road geometry ----------
   var DRAW = 330; // metres drawn
+  // Distance haze, the way old open-world games hid their draw distance: everything (road, scenery, traffic, coins)
+  // ends at one limit, fades in over the last FADE metres, and the road melts into the horizon haze, so nothing
+  // appears at a visible line. visEnd is that limit: it follows the road end at once when a crest hides the road, and
+  // eases back out when the road reappears, so things fade in instead of popping up behind a hill.
+  var FADE = 90, visEnd = DRAW, camE = 0, hyOff = 0, lastR = 0;
+  function visA(d) { return clamp((visEnd + 6 - d) / 24, 0, 1) * clamp((DRAW - d) / FADE, 0, 1); }
+  function hazeC(S) { return mix(mix(S.ground[0], S.fog, .55), mix('#7fc3e0', S.fog, .4), clamp(S.water, 0, 1)); } // the colour the land turns at the limit
   var PD = 9;     // metres ahead of the camera where the player car stands
   // Three lanes share the road, so one lane is 2/3 of the road half-width: lane centres sit at 0 and +-LANE
   // and the painted lane lines at +-1/3. Drawing, pickups and contact all use this one number.
@@ -581,38 +596,16 @@
   // so a portrait screen shows all of it. They come from the distance driven, so they need no saved state.
   var MOMENTS = ['balloons', 'kites', 'dustdevil', 'geese', 'liner', 'airship', 'drones', 'storm', 'aurora', 'fireworks'];
   var MOMENT_FROM = .3, MOMENT_LEN = .3, momentFx = {};
+  // A moment plays in clock time once it starts (MDUR seconds), whatever your speed: geese fly at their own pace and
+  // the ship sails at its own, instead of hanging still when you ease off. Everything leaves the screen at the end
+  // rather than fading out in the middle of the sky.
+  var MDUR = 32, momentT = 0, momentKey = '';
   function momentAt(pos) {
     var c = chapterAt(pos), u = (c.frac - MOMENT_FROM) / MOMENT_LEN;
     if (u <= 0 || u >= 1 || (tripMode === 'journey' && c.i >= JOURNEY_CHAPTERS)) return null;
-    return { kind: MOMENTS[c.idx], u: u, a: clamp(Math.min(u, 1 - u) * 7, 0, 1), ch: c.i };
+    return { kind: MOMENTS[c.idx], u: u, a: clamp(Math.min(u, 1 - u) * 25, 0, 1), ch: c.i };
   }
-  function trainOnHorizon(x, base, cars, steam, a, S) { // a train seen side on, far away, on its track along the horizon
-    var L = 36 * dpr, h = 13 * dpr, gap = 4 * dpr, dir = 1, tail = x - cars * (L + gap);
-    var bed = g.createLinearGradient(tail - 80 * dpr, 0, x + 80 * dpr, 0); bed.addColorStop(0, 'rgba(90,74,58,0)'); bed.addColorStop(.15, mix('#6a5a48', S.fog, .3)); bed.addColorStop(.85, mix('#6a5a48', S.fog, .3)); bed.addColorStop(1, 'rgba(90,74,58,0)');
-    g.fillStyle = bed; g.fillRect(tail - 80 * dpr, base, x - tail + 160 * dpr, 2.5 * dpr); // the track bed, fading out at both ends
-    g.globalAlpha = a * .25; g.fillStyle = '#000'; g.fillRect(tail, base + 2.5 * dpr, x - tail, 2 * dpr); g.globalAlpha = a; // its shadow
-    var col = function (c) { return mix(c, S.fog, steam ? .3 : .12); }; // the desert haze is thick, so the containers keep more colour
-    for (var i = 0; i < cars; i++) {
-      var cx0 = x - i * (L + gap) * dir;
-      if (cx0 < -L * 2 || cx0 > W + L * 2) continue;
-      if (i === 0) {
-        g.fillStyle = col(steam ? '#1f2a24' : '#e07b1f'); g.fillRect(cx0 - L, base - h * 1.15, L, h * 1.15);
-        if (steam) { g.fillRect(cx0 - L * .3, base - h * 1.7, L * .14, h * .6); g.fillStyle = col('#c0392b'); g.fillRect(cx0 - L, base - h * .25, L, h * .25); }
-        else { g.fillStyle = col('#ffe7a0'); g.fillRect(cx0 - L * .22, base - h * .95, L * .16, h * .3); }
-      } else {
-        var cc = steam ? '#7a1f2b' : ['#c0392b', '#2471a3', '#d68910', '#1e8449', '#7d3c98', '#5d6d7e'][i % 6];
-        g.fillStyle = col(cc); g.fillRect(cx0 - L, base - h, L, h);
-        if (steam) { g.fillStyle = col('#ffe6a8'); for (var w = 0; w < 5; w++) g.fillRect(cx0 - L + 4 * dpr + w * 6.4 * dpr, base - h * .72, 3.6 * dpr, h * .3); }
-        else { g.fillStyle = 'rgba(0,0,0,.18)'; g.fillRect(cx0 - L * .5, base - h, 1 * dpr, h); }
-      }
-    }
-    if (steam) for (var k = 0; k < 9; k++) { // steam trails back from the chimney and rises
-      var px = x - L * .23 - k * 12 * dpr, py = base - h * 1.8 - k * 4 * dpr, pr = (4 + k * 1.8) * dpr;
-      g.globalAlpha = a * .7 * (1 - k / 9); g.fillStyle = '#f4f4f2'; g.beginPath(); g.arc(px, py, pr, 0, TAU); g.fill();
-    }
-    else for (var q = 0; q < 6; q++) { g.globalAlpha = a * .25 * (1 - q / 6); g.fillStyle = mix('#d6b67e', S.fog, .3); g.beginPath(); g.ellipse(x - (q + 1) * cars * 3 * dpr, base - 2 * dpr, 30 * dpr, 4 * dpr, 0, 0, TAU); g.fill(); }
-    g.globalAlpha = a;
-  }
+  function momentMu(M) { return mode === 'run' && momentKey === M.ch + ':' + M.kind ? Math.min(1.3, momentT / MDUR) : M.u; }
   function balloonAt(x, y, u, c1, c2) { // a hot-air balloon, u = size unit
     var env = g.createRadialGradient(x - 6 * u, y - 8 * u, 2 * u, x, y, 30 * u); env.addColorStop(0, c1); env.addColorStop(1, c2);
     g.fillStyle = env; g.beginPath(); g.moveTo(x, y - 26 * u); g.bezierCurveTo(x + 26 * u, y - 24 * u, x + 28 * u, y + 10 * u, x + 6 * u, y + 24 * u); g.lineTo(x - 6 * u, y + 24 * u); g.bezierCurveTo(x - 28 * u, y + 10 * u, x - 26 * u, y - 24 * u, x, y - 26 * u); g.fill();
@@ -625,85 +618,111 @@
     function (i, n) { var t = i / n * TAU; return [Math.pow(Math.sin(t), 3) * 1.05, -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) / 15]; },
     function (i, n) { var t = i / n * TAU, r = i % 2 ? .45 : 1; return [Math.cos(t - Math.PI / 2) * r, Math.sin(t - Math.PI / 2) * r]; }
   ];
+  // The aurora as curtains of light: thin vertical rays hanging from a wavy ribbon, bright at the lower hem and fading
+  // upward, with dark sky between the folds. Additive, so it glows instead of laying a sheet over the sky.
+  var auroraGrad = null;
+  function drawAurora(alpha, base, height) {
+    if (alpha <= .01) return;
+    if (!auroraGrad) { auroraGrad = g.createLinearGradient(0, -1, 0, 0); auroraGrad.addColorStop(0, 'rgba(150,110,255,0)'); auroraGrad.addColorStop(.55, 'rgba(70,240,170,.45)'); auroraGrad.addColorStop(.92, 'rgba(160,255,205,.95)'); auroraGrad.addColorStop(1, 'rgba(160,255,205,0)'); }
+    g.save(); g.globalCompositeOperation = 'lighter'; g.fillStyle = auroraGrad;
+    var sw = 4 * dpr;
+    for (var r = 0; r < 2; r++) for (var x = 0; x < W; x += sw) {
+      var q = x / dpr, inten = clamp(.55 * Math.sin(q * .011 + tAnim * .5 + r) + .45 * Math.sin(q * .029 - tAnim * .9 + r * 3) + .2, 0, 1); if (inten < .05) continue;
+      var yC = base - r * height * .28 - Math.sin(q * .008 + tAnim * .35 + r * 2) * height * .18, h = height * (.45 + .45 * inten);
+      g.globalAlpha = alpha * inten * (r ? .6 : 1); g.save(); g.translate(x, yC); g.scale(1, h); g.fillRect(0, -1, sw + 1, 1.04); g.restore();
+    }
+    g.restore();
+  }
   function drawMoment(S, layer) {
     var M = momentAt(dist); if (!M) return;
-    var a = M.a, u = M.u, shift = -xoAt(DRAW * .8) * .12 * 40 * dpr * .3; g.save(); g.globalAlpha = a;
-    if (layer === 'back' && M.kind === 'balloons') { // a balloon festival lifting off from behind the hills
+    var a = M.a, mu = momentMu(M), sh = -xoAt(DRAW * .8) * .12 * 30 * dpr; // the same sideways slide as the hills, for everything on the horizon
+    g.save(); g.globalAlpha = a;
+    if (layer === 'back' && M.kind === 'balloons') { // a balloon festival lifting off from behind the hills, then up and away
       [['#ff8a7a', '#a52a2a'], ['#7adbd0', '#14665f'], ['#ffe08a', '#c07a10'], ['#b9a2ff', '#4b3aa8'], ['#ff9fd0', '#a8326e'], ['#9fe08a', '#2f7a2a']].forEach(function (c, i) {
-        var rise = clamp(u * 1.6 - i * .1, 0, 1.2), x = W * (.12 + i * .155) + Math.sin(tAnim * .3 + i) * 8 * dpr + shift, y = hyR + 30 * dpr - rise * H * .42, uu = dpr * (.55 + (i % 3) * .2);
-        if (rise > 0) balloonAt(x, y, uu, c[0], c[1]);
+        var rise = clamp(mu * 1.45 - i * .08, 0, 1.6), x = W * (.12 + i * .155) + Math.sin(tAnim * .3 + i) * 8 * dpr + sh, y = hyR + 30 * dpr - rise * (hyR + 160 * dpr), uu = dpr * (.8 + (i % 3) * .28);
+        if (rise > 0 && y > -60 * dpr) balloonAt(x, y, uu, c[0], c[1]);
       });
     }
     if (layer === 'ground') {
-      if (M.kind === 'dustdevil') { // a dust devil wanders across the plain: a twisting funnel of sand, wide at the top
-        var dx0 = W * (.15 + u * .7) + Math.sin(u * 9) * 20 * dpr, db = hyR + 6 * dpr, dh = H * .2;
-        for (var dl = 0; dl < 14; dl++) { var f2 = dl / 14, wob = Math.sin(tAnim * 4 + dl * .8) * (4 + f2 * 14) * dpr; g.globalAlpha = a * (.6 - f2 * .25); g.fillStyle = mix('#c4935a', S.fog, .1); g.beginPath(); g.ellipse(dx0 + wob, db - f2 * dh, (5 + f2 * 26) * dpr, (3 + f2 * 5) * dpr, 0, 0, TAU); g.fill(); }
-        g.globalAlpha = a * .25; g.fillStyle = mix('#c99a62', S.fog, .2); g.beginPath(); g.ellipse(dx0, db + 2 * dpr, 34 * dpr, 4 * dpr, 0, 0, TAU); g.fill(); g.globalAlpha = a;
+      if (M.kind === 'dustdevil') { // a dust devil wanders across the plain: a twisting funnel of sand, narrow at the ground
+        var dx0 = W * (-.25 + mu * 1.5) + Math.sin(mu * 9) * 20 * dpr + sh, db = hyR + 8 * dpr, dh = H * .22, N = 16, cxs = [], ws = [], t, i2;
+        for (i2 = 0; i2 <= N; i2++) { t = i2 / N; cxs.push(dx0 + Math.sin(tAnim * 2.2 + t * 4) * (3 + t * 14) * dpr); ws.push((3 + t * t * 30) * dpr); }
+        var fg = g.createLinearGradient(0, db, 0, db - dh); fg.addColorStop(0, mix('#c4935a', S.fog, .1) + 'e0'); fg.addColorStop(.7, mix('#d6b07a', S.fog, .2) + '99'); fg.addColorStop(1, mix('#d6b07a', S.fog, .3) + '00');
+        g.fillStyle = fg; g.beginPath(); g.moveTo(cxs[0] - ws[0], db);
+        for (i2 = 1; i2 <= N; i2++) g.lineTo(cxs[i2] - ws[i2], db - i2 / N * dh);
+        for (i2 = N; i2 >= 0; i2--) g.lineTo(cxs[i2] + ws[i2], db - i2 / N * dh);
+        g.closePath(); g.fill();
+        g.strokeStyle = mix('#8a6238', S.fog, .15); g.lineWidth = 1.4 * dpr; // swirling streaks wrap round the funnel
+        for (var st2 = 0; st2 < 5; st2++) { g.globalAlpha = a * .2; g.beginPath(); for (i2 = 0; i2 <= N; i2++) { t = i2 / N; var sx2 = cxs[i2] + ws[i2] * Math.sin(tAnim * 5 + st2 * 1.3 + t * 6); if (i2) g.lineTo(sx2, db - t * dh); else g.moveTo(sx2, db); } g.stroke(); }
+        for (var pf = 0; pf < 6; pf++) { g.globalAlpha = a * .22; g.fillStyle = mix('#c99a62', S.fog, .2); g.beginPath(); g.ellipse(dx0 + Math.sin(tAnim * 1.5 + pf * 1.7) * 22 * dpr, db + 1 * dpr - pf * .6 * dpr, (10 + pf * 4) * dpr, (3 + pf * .5) * dpr, 0, 0, TAU); g.fill(); } // dust kicked up at its foot
+        g.globalAlpha = a;
       }
-      if (false) trainOnHorizon(-W * .2 + u * W * 1.9 + shift, hyR - 3 * dpr, M.kind === 'steam' ? 6 : 9, M.kind === 'steam', a, S);
-
-      if (M.kind === 'liner') { // a cruise ship crossing the sea on the horizon, lights in every window
-        var sx = W * (.5 + u * .55) + shift, // the liner keeps to the right half of the sea, clear of the giant wheel
-           sb = hyR - 1 * dpr, sl = 150 * dpr, night = S.night > .4;
+      if (M.kind === 'liner') { // a cruise ship sails across the sea on the horizon, rocking gently, lights in every window
+        var sx = -W * .3 + mu * W * 1.65 + sh, sl = 150 * dpr, sb = hyR - 1 * dpr + Math.sin(tAnim * 1.1) * 1.2 * dpr, night = S.night > .4;
+        for (var wk = 0; wk < 4; wk++) { var wph = (tAnim * .5 + wk / 4) % 1; g.globalAlpha = a * .5 * (1 - wph); g.fillStyle = '#ffffff'; g.beginPath(); g.ellipse(sx - sl * .5 - wph * 60 * dpr, sb + 1 * dpr, (10 + wph * 30) * dpr, (1.4 + wph) * dpr, 0, 0, TAU); g.fill(); } // its wake spreads and fades behind it
+        g.globalAlpha = a * .6; g.beginPath(); g.ellipse(sx + sl * .52, sb, 7 * dpr, 1.6 * dpr, 0, 0, TAU); g.fill(); g.globalAlpha = a; // the bow wave
         g.fillStyle = mix('#1d3557', S.fog, .25); g.beginPath(); g.moveTo(sx - sl / 2, sb - 11 * dpr); g.lineTo(sx + sl / 2 + 10 * dpr, sb - 11 * dpr); g.lineTo(sx + sl / 2, sb); g.lineTo(sx - sl / 2 + 6 * dpr, sb); g.closePath(); g.fill();
         [[.44, 9], [.36, 17], [.26, 24]].forEach(function (dk, i) { g.fillStyle = mix(i % 2 ? '#e9e5dc' : '#f6f3ec', S.fog, .2); g.fillRect(sx - sl * dk[0] - 6 * dpr, sb - 11 * dpr - dk[1] * dpr + (i ? 0 : 1 * dpr), sl * dk[0] * 1.7, (dk[1] - (i ? [9, 17][i - 1] : 0)) * dpr + 1); });
         g.fillStyle = mix('#c0392b', S.fog, .2); g.fillRect(sx + sl * .12, sb - 33 * dpr, 12 * dpr, 9 * dpr); g.fillStyle = '#1b1b1b'; g.fillRect(sx + sl * .12, sb - 35 * dpr, 12 * dpr, 2 * dpr);
-        g.fillStyle = night ? '#ffe39a' : 'rgba(60,90,120,.7)'; for (var wr = 0; wr < 3; wr++) for (var wc = 0; wc < 22 - wr * 5; wc++) g.fillRect(sx - sl * .42 + wc * 6.4 * dpr + wr * 9 * dpr, sb - 15 * dpr - wr * 7.5 * dpr, 2.6 * dpr, 2 * dpr);
-        g.globalAlpha = a * .5; g.fillStyle = '#ffffff'; g.beginPath(); g.ellipse(sx - sl * .55, sb - 1 * dpr, 26 * dpr, 2 * dpr, 0, 0, TAU); g.fill(); // wake
+        for (var sm2 = 0; sm2 < 5; sm2++) { g.globalAlpha = a * .35 * (1 - sm2 / 5); g.fillStyle = '#e8e8e8'; g.beginPath(); g.arc(sx + sl * .12 + 6 * dpr - sm2 * 7 * dpr, sb - 38 * dpr - sm2 * 3 * dpr, (2.5 + sm2 * 1.4) * dpr, 0, TAU); g.fill(); } // funnel smoke trails back
+        g.globalAlpha = a; g.fillStyle = night ? '#ffe39a' : 'rgba(60,90,120,.7)'; for (var wr = 0; wr < 3; wr++) for (var wc = 0; wc < 22 - wr * 5; wc++) g.fillRect(sx - sl * .42 + wc * 6.4 * dpr + wr * 9 * dpr, sb - 15 * dpr - wr * 7.5 * dpr, 2.6 * dpr, 2 * dpr);
       }
     }
     if (layer === 'front') {
-      if (M.kind === 'kites') { // children fly kites from the fields: diamond kites with ribbon tails, swaying on long strings
-        [['#e8483f', -.28], ['#35a7ff', .02], ['#ffd54f', .3]].forEach(function (kc, i) {
-          var rise = clamp(u * 2.2 - i * .25, 0, 1), kx = W * (.5 + kc[1]) + Math.sin(tAnim * .8 + i * 2) * 14 * dpr + shift * .5, ky = hyR - rise * H * (.18 + i * .04) + Math.sin(tAnim * 1.3 + i) * 6 * dpr, ks = (12 + i * 2) * dpr;
-          if (rise <= 0) return;
-          g.strokeStyle = 'rgba(60,50,50,.45)'; g.lineWidth = dpr; g.beginPath(); g.moveTo(kx, ky + ks); g.quadraticCurveTo(kx - 20 * dpr, (ky + hyR) / 2 + 20 * dpr, kx - 10 * dpr + kc[1] * 40 * dpr, hyR + 10 * dpr); g.stroke();
+      if (M.kind === 'kites') { // children fly kites in the fields; you drive past them, so they drift out to the sides
+        [['#e8483f', -.3], ['#35a7ff', .12], ['#ffd54f', .34]].forEach(function (kc, i) {
+          var ax = W * (.5 + kc[1] * (1 + Math.max(0, mu - .3) * 5)) + sh, ay = hyR + (6 + i * 5) * dpr + mu * 26 * dpr, rise = clamp(mu * 5 - i * .3, 0, 1);
+          if (rise <= 0 || ax < -80 * dpr || ax > W + 80 * dpr) return;
+          var kx = ax + (kc[1] < 0 ? -1 : 1) * 24 * dpr + Math.sin(tAnim * .8 + i * 2) * 12 * dpr, ky = ay - rise * H * (.2 + i * .035) + Math.sin(tAnim * 1.3 + i) * 6 * dpr, ks = (13 + i * 2) * dpr;
+          g.fillStyle = mix('#3a3040', S.fog, .3); g.fillRect(ax - 1.1 * dpr, ay - 6 * dpr, 2.2 * dpr, 6 * dpr); g.beginPath(); g.arc(ax, ay - 7.4 * dpr, 1.5 * dpr, 0, TAU); g.fill(); // the child holding the string
+          g.strokeStyle = 'rgba(60,50,50,.5)'; g.lineWidth = Math.max(1, .9 * dpr); g.beginPath(); g.moveTo(kx, ky + ks); g.quadraticCurveTo((kx + ax) / 2 + 10 * dpr, (ky + ay) / 2 + 24 * dpr, ax + 1 * dpr, ay - 6 * dpr); g.stroke();
           g.fillStyle = kc[0]; g.beginPath(); g.moveTo(kx, ky - ks); g.lineTo(kx + ks * .7, ky); g.lineTo(kx, ky + ks); g.lineTo(kx - ks * .7, ky); g.closePath(); g.fill();
           g.strokeStyle = 'rgba(255,255,255,.6)'; g.beginPath(); g.moveTo(kx, ky - ks); g.lineTo(kx, ky + ks); g.moveTo(kx - ks * .7, ky); g.lineTo(kx + ks * .7, ky); g.stroke();
           g.strokeStyle = kc[0]; g.lineWidth = 2 * dpr; g.beginPath(); g.moveTo(kx, ky + ks); for (var tq = 1; tq <= 6; tq++) g.lineTo(kx + Math.sin(tAnim * 5 + tq + i) * 5 * dpr, ky + ks + tq * 6 * dpr); g.stroke();
         });
       }
-      if (M.kind === 'geese') { // a big V of geese flying over, wings beating
-        var gx = W * (1.15 - u * 1.5), gy = H * .2 + Math.sin(u * 3) * 10 * dpr;
-        g.strokeStyle = 'rgba(40,30,30,.85)'; g.lineCap = 'round'; g.lineWidth = 2.2 * dpr;
-        for (var b = 0; b < 11; b++) { var row = Math.ceil(b / 2), sd = b % 2 ? 1 : -1, bx = gx + row * 22 * dpr, by = gy + sd * row * 13 * dpr, fl = Math.sin(tAnim * 7 + b) * 6 * dpr, ws = 11 * dpr;
-          g.beginPath(); g.moveTo(bx - ws, by - fl); g.quadraticCurveTo(bx - ws * .4, by - 2 * dpr, bx, by); g.quadraticCurveTo(bx + ws * .4, by - 2 * dpr, bx + ws, by - fl); g.stroke(); }
+      if (M.kind === 'geese') { // a big V of geese flies over at its own pace and out of the far side
+        var gx = W * 1.2 - mu * (W * 1.5 + 160 * dpr) + sh, gy = H * .2 + Math.sin(mu * 3) * 10 * dpr;
+        g.strokeStyle = 'rgba(58,44,36,.9)'; g.lineCap = 'round'; g.lineWidth = 2.6 * dpr;
+        for (var b = 0; b < 11; b++) { var row = Math.ceil(b / 2), sd = b % 2 ? 1 : -1, bx = gx + row * 22 * dpr, by = gy + sd * row * 13 * dpr, fl = Math.sin(tAnim * 7 + b) * 6 * dpr, wsp = 12 * dpr;
+          g.beginPath(); g.moveTo(bx - wsp, by - fl); g.quadraticCurveTo(bx - wsp * .4, by - 2 * dpr, bx, by); g.quadraticCurveTo(bx + wsp * .4, by - 2 * dpr, bx + wsp, by - fl); g.stroke();
+          g.fillStyle = 'rgba(58,44,36,.9)'; g.beginPath(); g.ellipse(bx - 2 * dpr, by + .5 * dpr, 3.4 * dpr, 1.5 * dpr, 0, 0, TAU); g.fill(); }
       }
-      if (M.kind === 'airship') { // an airship drifts over the skyline, its screen glowing, searchlights sweeping
+      if (M.kind === 'airship') { // an airship drifts over the skyline, its screen glowing, searchlights sweeping up from the towers
         g.save(); g.globalCompositeOperation = 'lighter';
-        [-1, 1].forEach(function (sd) { var bx = W * (.5 + sd * .28), ang = Math.sin(tAnim * .6 + sd) * .45 + sd * .1, len = H * .5, bw = 34 * dpr;
+        [-1, 1].forEach(function (sd) { var bx = W * (.5 + sd * .28) + sh, ang = Math.sin(tAnim * .6 + sd) * .45 + sd * .1, len = H * .5, bw = 34 * dpr;
           var bg = g.createLinearGradient(bx, hyR, bx + Math.sin(ang) * len, hyR - Math.cos(ang) * len); bg.addColorStop(0, 'rgba(200,220,255,' + .22 * a + ')'); bg.addColorStop(1, 'rgba(200,220,255,0)');
           g.fillStyle = bg; g.beginPath(); g.moveTo(bx - 3 * dpr, hyR); g.lineTo(bx + Math.sin(ang) * len - bw * Math.cos(ang), hyR - Math.cos(ang) * len - bw * Math.sin(ang)); g.lineTo(bx + Math.sin(ang) * len + bw * Math.cos(ang), hyR - Math.cos(ang) * len + bw * Math.sin(ang)); g.lineTo(bx + 3 * dpr, hyR); g.fill(); });
         g.restore();
-        var ax = W * (-.2 + u * 1.4) + shift, ay = hyR - H * .2, al = 64 * dpr, ah = 18 * dpr;
+        var ax2 = W * (-.3 + mu * 1.6) + sh, ay = hyR - H * .2 + Math.sin(tAnim * .5) * 3 * dpr, al = 64 * dpr, ah = 18 * dpr;
         var ag2 = g.createLinearGradient(0, ay - ah, 0, ay + ah); ag2.addColorStop(0, '#c8ccd6'); ag2.addColorStop(1, '#6b7080');
-        g.fillStyle = ag2; g.beginPath(); g.ellipse(ax, ay, al, ah, 0, 0, TAU); g.fill();
-        g.fillStyle = '#3b3f4a'; g.beginPath(); g.moveTo(ax - al * .95, ay); g.lineTo(ax - al * 1.15, ay - ah * .9); g.lineTo(ax - al * 1.15, ay + ah * .9); g.closePath(); g.fill();
-        g.fillStyle = '#2a2d36'; g.fillRect(ax - 10 * dpr, ay + ah - 2 * dpr, 20 * dpr, 5 * dpr);
-        var scr = ((tAnim * .5) % 1); g.fillStyle = ['#35e6ff', '#ff4fd8', '#ffe066'][Math.floor(tAnim * .5) % 3]; g.globalAlpha = a * .85; g.fillRect(ax - al * .45, ay - ah * .35, al * .9 * (.3 + .7 * scr), ah * .7); g.globalAlpha = a;
-        if (Math.sin(tAnim * 5) > .6) { glowDot(ax + al * .98, ay, 8 * dpr, '#ff3b3b'); glowDot(ax - al * 1.1, ay, 8 * dpr, '#7cff6b'); }
+        g.fillStyle = ag2; g.beginPath(); g.ellipse(ax2, ay, al, ah, 0, 0, TAU); g.fill();
+        g.fillStyle = '#3b3f4a'; g.beginPath(); g.moveTo(ax2 - al * .95, ay); g.lineTo(ax2 - al * 1.15, ay - ah * .9); g.lineTo(ax2 - al * 1.15, ay + ah * .9); g.closePath(); g.fill();
+        g.fillStyle = '#2a2d36'; g.fillRect(ax2 - 10 * dpr, ay + ah - 2 * dpr, 20 * dpr, 5 * dpr);
+        var scr = ((tAnim * .5) % 1); g.fillStyle = ['#35e6ff', '#ff4fd8', '#ffe066'][Math.floor(tAnim * .5) % 3]; g.globalAlpha = a * .85; g.fillRect(ax2 - al * .45, ay - ah * .35, al * .9 * (.3 + .7 * scr), ah * .7); g.globalAlpha = a;
+        if (Math.sin(tAnim * 5) > .6) { glowDot(ax2 + al * .98, ay, 8 * dpr, '#ff3b3b'); glowDot(ax2 - al * 1.1, ay, 8 * dpr, '#7cff6b'); }
       }
       if (M.kind === 'drones') { // a drone light show: a ring, then a heart, then a star, over the towers
-        var n = 48, ph = u * 3, A = Math.floor(clamp(ph, 0, 2.999)), f = smoothT(clamp((ph - A) * 1.6 - .3, 0, 1)), B = Math.min(2, A + 1), ccx = W * .5 + shift * .5, ccy = hyR - H * .085, R = Math.min(W * .2, H * .065);
+        var n = 48, ph = clamp(mu, 0, 1) * 3, A = Math.floor(clamp(ph, 0, 2.999)), f = smoothT(clamp((ph - A) * 1.6 - .3, 0, 1)), B = Math.min(2, A + 1), ccx = W * .5 + sh, ccy = hyR - H * .085, R = Math.min(W * .2, H * .065);
         g.save(); g.globalCompositeOperation = 'lighter';
         for (var di = 0; di < n; di++) { var p0 = DRONE_SHAPES[A](di, n), p1 = DRONE_SHAPES[B](di, n), dx = ccx + (p0[0] + (p1[0] - p0[0]) * f) * R, dy = ccy + (p0[1] + (p1[1] - p0[1]) * f) * R, dc = di % 3 ? '#35e6ff' : '#ff4fd8';
-          glowDot(dx, dy, 4.5 * dpr, dc); g.fillStyle = '#ffffff'; g.fillRect(dx - dpr, dy - dpr, 2 * dpr, 2 * dpr); }
+          glowDot(dx, dy, 6 * dpr, dc); g.fillStyle = '#ffffff'; g.fillRect(dx - dpr, dy - dpr, 2.2 * dpr, 2.2 * dpr); }
         g.restore();
       }
       if (M.kind === 'aurora') { // the aurora flares: bright curtains dance low over the mountains, and stars fall
-        g.save(); g.globalCompositeOperation = 'screen';
-        for (var cb = 0; cb < 3; cb++) { var acg = g.createLinearGradient(0, hyR - H * .32, 0, hyR); var cc2 = ['120,255,190', '90,220,255', '200,140,255'][cb];
-          acg.addColorStop(0, 'rgba(' + cc2 + ',0)'); acg.addColorStop(.5, 'rgba(' + cc2 + ',' + (.5 * a) + ')'); acg.addColorStop(1, 'rgba(' + cc2 + ',0)');
-          g.fillStyle = acg; g.beginPath(); g.moveTo(0, hyR); for (var ax2 = 0; ax2 <= W + 16 * dpr; ax2 += 16 * dpr) g.lineTo(ax2, hyR - H * (.16 + cb * .05) - Math.sin(ax2 / dpr * .012 + tAnim * 1.1 + cb * 2) * H * .06); g.lineTo(W + 16 * dpr, hyR); g.fill(); }
-        g.restore();
+        drawAurora(a, hyR - H * .04, H * .26);
         for (var st = 0; st < 3; st++) { var sp = (tAnim * .45 + st * .37) % 1; if (sp < .25) { var q2 = sp / .25, x1 = W * (.15 + st * .3) + q2 * 80 * dpr, y1 = H * (.1 + st * .04) + q2 * 40 * dpr, sgr = g.createLinearGradient(x1, y1, x1 - 50 * dpr, y1 - 25 * dpr); sgr.addColorStop(0, 'rgba(255,255,255,' + (a * (1 - q2)) + ')'); sgr.addColorStop(1, 'rgba(255,255,255,0)'); g.strokeStyle = sgr; g.lineWidth = 2 * dpr; g.beginPath(); g.moveTo(x1, y1); g.lineTo(x1 - 50 * dpr, y1 - 25 * dpr); g.stroke(); } }
       }
-      if (M.kind === 'fireworks') { // fireworks over the harbour: a burst every second, each one fading as it falls
-        g.save(); g.globalCompositeOperation = 'lighter';
-        for (var fk = 0; fk < 4; fk++) { var cyc = tAnim * .8 + fk * .27, gen = Math.floor(cyc), fp = cyc - gen, fx = W * (.15 + rnd(gen * 4 + fk, 3) * .7), fy = H * (.14 + rnd(gen * 4 + fk, 4) * .14), fc = ['#ffd166', '#ff6b8a', '#7cf0ff', '#b9ff7a'][(gen + fk) % 4];
-          if (fp < .18) { g.fillStyle = fc; g.globalAlpha = a; g.fillRect(fx - dpr, fy + (1 - fp / .18) * (hyR - fy), 2 * dpr, 6 * dpr); continue; } // the rocket going up
-          var e = (fp - .18) / .82; g.globalAlpha = a * (1 - e);
-          for (var sp2 = 0; sp2 < 22; sp2++) { var ang2 = sp2 / 22 * TAU, rr2 = e * 46 * dpr, px2 = fx + Math.cos(ang2) * rr2, py2 = fy + Math.sin(ang2) * rr2 + e * e * 22 * dpr; g.fillStyle = fc; g.beginPath(); g.arc(px2, py2, 1.8 * dpr, 0, TAU); g.fill(); }
+      if (M.kind === 'fireworks') { // fireworks over the harbour: big bright bursts that still read against a daylight sky
+        var day = S.night < .4; g.save(); g.globalCompositeOperation = day ? 'source-over' : 'lighter';
+        for (var fk = 0; fk < 5; fk++) { var cyc = tAnim * .7 + fk * .21, gen = Math.floor(cyc), fp = cyc - gen, fx = W * (.12 + rnd(gen * 5 + fk, 3) * .76), fy = H * (.1 + rnd(gen * 5 + fk, 4) * .14), fc = ['#ff3d6e', '#ffb000', '#00c2ff', '#7a5cff', '#2ee86b'][(gen + fk) % 5];
+          if (fp < .18) { g.globalAlpha = a; g.fillStyle = day ? '#ffffff' : fc; g.fillRect(fx - 1.2 * dpr, fy + (1 - fp / .18) * (hyR - fy), 2.4 * dpr, 10 * dpr); continue; } // the rocket going up
+          var e = (fp - .18) / .82, ee = 1 - (1 - e) * (1 - e), rr2 = ee * 72 * dpr, dro = e * e * 26 * dpr;
+          if (day) { g.globalAlpha = a * .18 * (1 - e); g.fillStyle = '#9aa0aa'; g.beginPath(); g.arc(fx, fy + dro * .5, rr2 * .7, 0, TAU); g.fill(); } // a puff of smoke hangs where it burst
+          if (e < .3) glowDot(fx, fy, (40 + e * 80) * dpr, fc);
+          g.globalAlpha = a * Math.pow(1 - e, 1.1); g.strokeStyle = fc; g.lineWidth = 2.6 * dpr; g.lineCap = 'round'; g.beginPath();
+          for (var sp2 = 0; sp2 < 26; sp2++) { var ang2 = sp2 / 26 * TAU; g.moveTo(fx + Math.cos(ang2) * rr2 * .72, fy + Math.sin(ang2) * rr2 * .72 + dro * .8); g.lineTo(fx + Math.cos(ang2) * rr2, fy + Math.sin(ang2) * rr2 + dro); }
+          g.stroke(); g.fillStyle = '#fff6d8'; for (sp2 = 0; sp2 < 26; sp2 += 2) { var an3 = sp2 / 26 * TAU; g.fillRect(fx + Math.cos(an3) * rr2 - dpr, fy + Math.sin(an3) * rr2 + dro - dpr, 2 * dpr, 2 * dpr); }
         }
         g.restore();
       }
@@ -714,7 +733,7 @@
   // Sunset Coast's seaside fair: a giant wheel on a pier out in the water, placed in the world, so it starts small far
   // ahead, grows as you drive and passes on your left. Its cabins hang level and bulbs chase round the rim.
   function drawWheelAt(x, base, R, S, fogT) {
-    var cy = base - R - R * .12, rot = tAnim * .1, n = 8, steel = mix('#ffffff', S.fog, fogT), dark = mix('#4a3b46', S.fog, fogT), lw = Math.max(1.5 * dpr, R * .035);
+    var cy = base - R - R * .12, rot = tAnim * .1, n = 8, steel = mix('#ffffff', S.fog, fogT), dark = mix('#4a3b46', S.fog, fogT), lw = Math.max(2 * dpr, R * .05); // never a hairline on a phone
     g.save(); g.lineCap = 'round';
     g.fillStyle = mix('#7a5236', S.fog, fogT); g.fillRect(x - R * .95, base - R * .06, R * 1.9, R * .07); // the pier deck
     for (var pp = -2; pp <= 2; pp++) g.fillRect(x + pp * R * .42 - R * .02, base, R * .04, R * .1); // its posts in the water
@@ -727,12 +746,15 @@
     g.fillStyle = dark; g.beginPath(); g.arc(x, cy, Math.max(3 * dpr, R * .05), 0, TAU); g.fill();
     g.restore();
   }
-  function wheelPos(ci) { return CHAPTERS[((ci % 10) + 10) % 10].name === 'Sunset Coast' ? ci * chapterLen + chapterLen * .72 : null; } // after the moment, so one hero at a time
+  var WHEEL_AT = .72, WHEEL_LAT = -2.5; // out on the water, clear of the road's left edge
+  function wheelPos(ci) { return CHAPTERS[((ci % 10) + 10) % 10].name === 'Sunset Coast' ? ci * chapterLen + chapterLen * WHEEL_AT : null; } // after the moment, so one hero at a time
   // the sound of each moment: once when it starts, and again for what repeats (each firework, each lightning strike)
   function stepMoment(dt) {
     var wp = wheelPos(chapterAt(dist).i); if (mode === 'run' && wp != null && wp - dist < 230 && wp - dist > 0 && !momentFx['wheel' + chapterAt(dist).i]) { momentFx['wheel' + chapterAt(dist).i] = 1; au('life', 'musicbox', -.5); } // the fair plays as you near the giant wheel
-    var M = momentAt(dist); au('setMoment', !!M && mode === 'run'); if (!M || mode !== 'run') return;
+    var M = momentAt(dist); au('setMoment', !!M && mode === 'run'); if (!M) momentKey = ''; if (!M || mode !== 'run') return;
     var key = M.ch + ':' + M.kind;
+    if (key !== momentKey) { momentKey = key; momentT = M.u * MDUR; } // a moment joined part-way (after a resume) starts part-way
+    momentT += dt;
     if (!momentFx[key] && M.u > .05) {
       momentFx[key] = 1;
       var first = { balloons: ['balloon', -.3], kites: ['kites', .2], dustdevil: ['dustdevil', .3], geese: ['geese', .5], liner: ['foghorn', 0], airship: ['plane', 0], drones: ['dronehum', 0], storm: null, aurora: ['shimmer', 0], fireworks: null }[M.kind];
@@ -744,7 +766,7 @@
       if (M.kind === 'aurora') setTimeout(function () { au('life', 'windchimes', .3); }, 3000);
     }
     if (M.kind === 'fireworks') { var fg2 = Math.floor(tAnim * .8 * 4); if (fg2 !== momentFx.fw && Math.random() < .5) au('life', 'fireworks', (Math.random() - .5) * .8); momentFx.fw = fg2; }
-    if (M.kind === 'storm' && lightningT <= 0 && Math.random() < dt * .7) { lightningT = .4; au('event', 'thunder', { close: true, delay: .1 + Math.random() * .6 }); } // the storm breaks: strikes come thick and fast
+    if (M.kind === 'storm' && lightningT <= 0 && tAnim >= (momentFx.strike || 0)) { lightningT = .4; boltX = .2 + Math.random() * .6; momentFx.strike = tAnim + 1.3 + Math.random() * 1.5; au('event', 'thunder', { close: true, delay: .1 + Math.random() * .4 }); } // the storm breaks: a strike every second or two
   }
 
   // A cumulus cloud: a mound of round puffs with a flat base, lit on top and shaded underneath (painterly, no outline).
@@ -843,7 +865,7 @@
       }
       }
     }
-    if (S.a.balloon && S.night < .5 && S.a.name === 'Amber Valley') for (var bl = 0; bl < 1; bl++) { // one balloon drifts across the sky
+    if (S.a.balloon && S.night < .5 && S.a.name === 'Amber Valley' && !momentAt(dist)) for (var bl = 0; bl < 1; bl++) { // one balloon drifts across the sky
       var lx = ((tAnim * (bl ? 4.2 : 6) * dpr + bl * W * .7) % (W * 1.5)) - W * .25; var ly = Math.max(H * .24, hy * (bl ? .55 : .75)) + Math.sin(tAnim * .4 + bl * 2) * 7 * dpr; var u = dpr * (bl ? .62 : 1); var sway = Math.sin(tAnim * .7 + bl) * .05;
       g.save(); g.translate(lx, ly); g.rotate(sway);
       var env = g.createRadialGradient(-6 * u, -8 * u, 2 * u, 0, 0, 30 * u); env.addColorStop(0, bl ? '#7adbd0' : '#ff8a7a'); env.addColorStop(.6, bl ? '#2aa198' : '#e8483f'); env.addColorStop(1, bl ? '#14665f' : '#a52a2a');
@@ -857,17 +879,7 @@
       var su = (tAnim % 16) / 16;
       if (su < .07) { var q = su / .07; var sx1 = W * (.2 + q * .5); var sy1 = hy * (.1 + q * .3); var sg = g.createLinearGradient(sx1, sy1, sx1 - 90 * dpr, sy1 - 45 * dpr); sg.addColorStop(0, 'rgba(255,255,255,' + (1 - q) + ')'); sg.addColorStop(1, 'rgba(255,255,255,0)'); g.strokeStyle = sg; g.lineWidth = 2 * dpr; g.beginPath(); g.moveTo(sx1, sy1); g.lineTo(sx1 - 90 * dpr, sy1 - 45 * dpr); g.stroke(); }
     }
-    if (S.aurora > .02) {
-      g.save(); g.globalCompositeOperation = 'screen'; g.globalAlpha = S.aurora * .9;
-      for (var b = 0; b < 3; b++) {
-        var ag = g.createLinearGradient(0, hy * .05, 0, hy * .85); var cc = ['90,255,180', '70,200,255', '150,120,255'][b];
-        ag.addColorStop(0, 'rgba(' + cc + ',0)'); ag.addColorStop(.45, 'rgba(' + cc + ',.45)'); ag.addColorStop(1, 'rgba(' + cc + ',0)');
-        g.fillStyle = ag; g.beginPath(); g.moveTo(0, hy * .9);
-        for (var x2 = 0; x2 <= W; x2 += 18 * dpr) g.lineTo(x2, hy * (.3 + b * .1) + Math.sin(x2 / dpr * .009 + tAnim * .7 + b * 1.7) * hy * .12);
-        g.lineTo(W, hy * .9); g.fill();
-      }
-      g.restore();
-    }
+    if (S.aurora > .02) drawAurora(S.aurora * .6, hy * .72, hy * .5); // the northern lights hang in curtains over the hills
     // ridges and the far skyline sit on the hill-shifted horizon
     drawMoment(S, 'back');
     var far = xoAt(DRAW * .8) * .12; var hySaved = hy; hy = hyR;
@@ -987,22 +999,22 @@
     null
   ];
   function drawLand(S, top) {
-    var n0 = Math.floor((dist + 8) / 20), n1 = Math.floor((dist + 175) / 20);
+    var n0 = Math.floor((dist + 8) / 20), n1 = Math.floor((dist + 250) / 20);
     for (var zc = n1; zc >= n0; zc--) for (var sd = -1; sd <= 1; sd += 2) for (var j = 0; j < 3; j++) {
       var k = zc * 6 + (sd > 0 ? 3 : 0) + j; if (rnd(k, 81) < .22) continue;
-      var pos = zc * 20 + rnd(k, 83) * 14, d = pos - dist; if (d < 6 || d > Math.min(175, roadEnd + 10) || bridgeAt(pos) > 0) continue;
+      var pos = zc * 20 + rnd(k, 83) * 14, d = pos - dist; if (d < 6 || d > Math.min(250, visEnd + 6) || bridgeAt(pos) > 0) continue;
       var L = LAND[chapterAt(pos).idx]; if (!L) continue;
       var lat = sd * (2 + j * 2.1 + rnd(k, 82) * 1.5), rl = .9 + rnd(k, 84) * 1.4, rdep = 5 + rnd(k, 85) * 7;
       var r = rowAt(d), y1 = rowAt(Math.max(1, d - rdep)).y, y2 = rowAt(d + rdep).y, px = cx + (xoAt(d) + lat - camX) * r.p * RH, rx = rl * r.hw, ry = (y1 - y2) / 2;
       if (px + rx < 0 || px - rx > W || ry < 1) continue;
-      g.globalAlpha = clamp((175 - d) / 60, 0, 1) * .9; g.fillStyle = mix(L.c[Math.floor(rnd(k, 86) * L.c.length)], S.fog, clamp(d / 280, 0, .55));
+      g.globalAlpha = clamp((250 - d) / 70, 0, 1) * visA(d) * .9; g.fillStyle = mix(L.c[Math.floor(rnd(k, 86) * L.c.length)], S.fog, clamp(d / 280, 0, .55));
       g.beginPath(); g.ellipse(px, (y1 + y2) / 2, rx, ry, 0, 0, TAU); g.fill();
       if (L.dots && d < 90 && k % 3 === 0) { g.fillStyle = L.dots[k % L.dots.length]; for (var q = 0; q < 7; q++) { var qa = rnd(k * 7 + q, 87) * TAU, qr = Math.sqrt(rnd(k * 7 + q, 88)) * .8; g.beginPath(); g.arc(px + Math.cos(qa) * qr * rx, (y1 + y2) / 2 + Math.sin(qa) * qr * ry, Math.max(1, r.hw * .02), 0, TAU); g.fill(); } } // flowers, scrub or ears of wheat
     }
     g.globalAlpha = 1;
     if (S.night < .3 && S.rain < .2 && S.skyline < .2) { // shadows of the clouds slide slowly over the land
       for (var cs = 0; cs < 3; cs++) {
-        var cd = ((cs * 130 + tAnim * 4 - dist) % 390 + 390) % 390 - 20; if (cd < 12 || cd > Math.min(170, roadEnd)) continue;
+        var cd = ((cs * 130 + tAnim * 4 - dist) % 390 + 390) % 390 - 20; if (cd < 12 || cd > Math.min(170, visEnd)) continue;
         var cr = rowAt(cd), cy1 = rowAt(Math.max(1, cd - 22)).y, cy2 = rowAt(cd + 22).y, cxx = cx + (xoAt(cd) + (rnd(cs, 89) - .5) * 6 - camX) * cr.p * RH;
         g.save(); g.translate(cxx, (cy1 + cy2) / 2); g.scale(1, Math.max(.05, (cy1 - cy2) / 2 / (cr.hw * 4)));
         var sg = g.createRadialGradient(0, 0, 0, 0, 0, cr.hw * 4); sg.addColorStop(0, 'rgba(20,30,60,' + (.13 * clamp((170 - cd) / 50, 0, 1)) + ')'); sg.addColorStop(1, 'rgba(20,30,60,0)');
@@ -1016,15 +1028,72 @@
     drawMoment(S, 'ground');
   }
 
+  // The far land between the end of the drawn world and the hills: rows of distant trees and fields, dunes, a low
+  // city or open sea, so the haze band is never an empty strip. It is far, so it only slides with the bends.
+  var FAR_KIND = ['trees', 'blossom', 'dunes', 'orchard', 'sea', 'city', 'city', 'pines', 'snowpines', 'sea'];
+  function drawFarBand(S) {
+    var n = rows.length; if (n < 3) return;
+    var y0 = hyR, y1 = rows[n - 1].y, bh = y1 - y0; if (bh < 3 * dpr) return;
+    var A = CHAPTERS[chapterAt(dist + DRAW).idx], kind = S.water > .5 ? 'sea' : FAR_KIND[chapterAt(dist + DRAW).idx];
+    var sh = -xoAt(DRAW * .8) * .12 * 30 * dpr, hz = hazeC(S), span = W * 1.6;
+    g.save(); g.beginPath(); g.rect(0, y0 - 60 * dpr, W, bh + 60 * dpr + 2 * dpr); g.clip();
+    if (kind === 'sea') {
+      var sg = g.createLinearGradient(0, y0, 0, y1); sg.addColorStop(0, mix('#7fc3e0', S.fog, .5)); sg.addColorStop(1, mix('#6fb8dc', S.fog, .3));
+      g.globalAlpha = clamp(S.water, .4, 1); g.fillStyle = sg; g.fillRect(0, y0 - 1, W, bh + 3); g.globalAlpha = 1;
+      g.fillStyle = mix(S.sunC, '#ffffff', .4);
+      for (var q = 0; q < 18; q++) { var gx = (((rnd(q, 31) * span + sh * .6 + tAnim * 3 * dpr * (rnd(q, 32) - .5)) % span) + span) % span - W * .3, gy = y0 + bh * (.2 + rnd(q, 33) * .75);
+        g.globalAlpha = .15 + .35 * Math.max(0, Math.sin(tAnim * 1.4 + q * 2.1)); g.fillRect(gx, gy, (6 + rnd(q, 34) * 14) * dpr * (gy - y0) / bh, Math.max(1, .8 * dpr)); }
+      g.globalAlpha = 1;
+    } else {
+      for (var j = 0; j < 3; j++) { // three rows, far to near, each a little bigger and less hazy
+        var yb = y0 + bh * (.28 + j * .3), fogT = .62 - j * .14, unit = (1.6 + j * 1.1) * dpr * clamp(bh / (40 * dpr), .5, 1.4);
+        var fieldC = mix(A.ground[j % 2], S.fog, fogT + .05), treeC = mix(kind === 'pines' || kind === 'snowpines' ? '#24412f' : mix(A.ground[1], '#2f5a34', .55), S.fog, fogT);
+        if (kind === 'dunes') { fieldC = mix(['#e6c48e', '#d9b07a', '#c99a62'][j], S.fog, fogT); treeC = mix('#b98a55', S.fog, fogT); }
+        if (kind === 'city') { fieldC = mix(A.ground[0], S.fog, fogT); treeC = mix(A.ridge ? A.ridge[1] : '#2a2a40', S.fog, fogT * .7); }
+        g.fillStyle = fieldC; g.fillRect(0, yb, W, bh * .32 + 2); // a strip of fields
+        var step = (kind === 'city' ? 9 : 5 + j * 2) * dpr, off = (((sh * (.5 + j * .2)) % step) + step) % step;
+        for (var x = -step + off, k = Math.floor(-sh * (.5 + j * .2) / step) - 1; x < W + step; x += step, k++) {
+          var r = rnd(k * 3 + j, 35);
+          if (kind === 'city') { if (r < .2) continue; var bh2 = unit * (2 + r * 6); g.fillStyle = treeC; g.fillRect(x, yb - bh2, step - 1.5 * dpr, bh2 + 1);
+            if (S.night > .4 && r > .45) { g.fillStyle = 'rgba(255,224,130,' + (.5 - j * .1) + ')'; g.fillRect(x + step * .3, yb - bh2 * .6, Math.max(1, dpr), Math.max(1, dpr)); } continue; }
+          if (kind === 'dunes') { g.fillStyle = treeC; g.beginPath(); g.ellipse(x, yb + 1, step * 1.4, unit * (1 + r * 1.6), 0, Math.PI, 0); g.fill(); if (r > .8) { g.fillStyle = mix('#5e7a3a', S.fog, fogT); g.fillRect(x, yb - unit * 2.2, Math.max(1, dpr * .8), unit * 2.2); } continue; }
+          if (r < .22) continue; // gaps where the fields show through
+          var tr = unit * (.8 + r * .7);
+          if (kind === 'pines' || kind === 'snowpines') { g.fillStyle = treeC; g.beginPath(); g.moveTo(x - tr * .8, yb + 1); g.lineTo(x, yb - tr * 2.6); g.lineTo(x + tr * .8, yb + 1); g.fill();
+            if (kind === 'snowpines') { g.fillStyle = mix('#eef4fa', S.fog, fogT * .6); g.beginPath(); g.moveTo(x - tr * .35, yb - tr * 1.5); g.lineTo(x, yb - tr * 2.6); g.lineTo(x + tr * .35, yb - tr * 1.5); g.fill(); } continue; }
+          g.fillStyle = kind === 'blossom' && r > .62 ? mix('#f4a6c6', S.fog, fogT) : kind === 'orchard' && r > .6 ? mix(['#d9822b', '#e0b24a'][k & 1], S.fog, fogT) : treeC;
+          g.beginPath(); g.arc(x, yb - tr * .7, tr, 0, TAU); g.fill();
+          if (r > .93 && j > 0 && kind !== 'orchard') { g.fillStyle = mix('#efe4cf', S.fog, fogT); g.fillRect(x + tr, yb - tr * 1.2, tr * 1.6, tr * 1.2); g.fillStyle = mix('#b5532f', S.fog, fogT); g.beginPath(); g.moveTo(x + tr * .8, yb - tr * 1.2); g.lineTo(x + tr * 1.8, yb - tr * 2); g.lineTo(x + tr * 2.8, yb - tr * 1.2); g.fill(); } // a farmhouse now and then
+        }
+      }
+      var hg = g.createLinearGradient(0, y0, 0, y1); hg.addColorStop(0, hz); hg.addColorStop(.45, hz + '99'); hg.addColorStop(1, hz + '33'); // the haze lies over it all
+      g.fillStyle = hg; g.fillRect(0, y0 - 1, W, bh + 3);
+    }
+    g.restore();
+    drawFarWheel(S);
+  }
+  // Sunset Coast's giant wheel is seen from far away: past the drawn road it stands small in the haze on the sea,
+  // and grows from there, so it never appears suddenly.
+  function drawFarWheel(S) {
+    var far = (WHEEL_AT - MOMENT_FROM - MOMENT_LEN) * chapterLen - 20; // it only shows once the liner's moment is over: one hero at a time
+    for (var wc = chapterAt(dist).i; wc <= chapterAt(dist + far).i; wc++) {
+      var wp = wheelPos(wc); if (wp == null) continue; var d = wp - dist; if (d <= DRAW || d > far) continue;
+      var p = pOf(d), pE = pOf(DRAW), yE = rows.length ? rows[rows.length - 1].y : hyR, base = hyR + (yE - hyR) * p / pE;
+      var x = cx + (xoAt(DRAW) + WHEEL_LAT - camX) * p * RH, R = 1.3 * RH * p;
+      g.save(); g.globalAlpha = clamp((far - d) / 120, 0, 1); drawWheelAt(x, base, R, S, clamp(.55 + (d - DRAW) / 600, .55, .8)); g.restore();
+    }
+  }
+
   function drawGround(S) {
     var top = Math.min(hyR, rows.length ? rows[rows.length - 1].y : hy);
-    var c0 = mix(S.ground[0], S.fog, .55), feather = 38 * dpr, gy = top + feather * .25;
+    var c0 = hazeC(S), feather = 38 * dpr, gy = top + feather * .25;
     var gg = g.createLinearGradient(0, gy, 0, H); // starts where the feather ends, in the same colour, so there is no step
     gg.addColorStop(0, c0); gg.addColorStop(.12, mix(S.ground[0], S.fog, .3)); gg.addColorStop(1, S.ground[1]);
     var fe = g.createLinearGradient(0, top - feather, 0, gy); // eased fade-in: a straight ramp leaves a visible crease at both ends
     [[0, 0], [.25, .06], [.5, .25], [.75, .62], [.9, .88], [1, 1]].forEach(function (st) { fe.addColorStop(st[0], c0 + Math.round(st[1] * 255).toString(16).padStart(2, '0')); });
     g.fillStyle = fe; g.fillRect(0, top - feather, W, gy - (top - feather) + 1);
     g.fillStyle = gg; g.fillRect(0, gy, W, H - gy);
+    drawFarBand(S);
     drawLand(S, top);
     if (S.water > .03) drawWater(S);
     if (S.snow > .05 && rows.length > 2) { // snow along both edges of the road
@@ -1042,7 +1111,8 @@
   // and nothing flickers as it scrolls.
   function drawRoad(S) {
     var n = rows.length; if (n < 3) return;
-    var rg = g.createLinearGradient(0, rows[n - 1].y, 0, H); rg.addColorStop(0, mix(S.road, S.fog, .55)); rg.addColorStop(1, S.road);
+    var rg = g.createLinearGradient(0, rows[n - 1].y, 0, H), hz = hazeC(S), yF = rowAt(Math.max(1, rows[n - 1].d - FADE)).y;
+    rg.addColorStop(0, mix(S.road, hz, .8)); rg.addColorStop(clamp((yF - rows[n - 1].y) / (H - rows[n - 1].y), .01, .9), mix(S.road, S.fog, .45)); rg.addColorStop(1, S.road);
     g.fillStyle = rg; g.beginPath(); g.moveTo(rows[0].ct - rows[0].hw, rows[0].y);
     var i;
     for (i = 1; i < n; i++) g.lineTo(rows[i].ct - rows[i].hw, rows[i].y);
@@ -1069,7 +1139,7 @@
     for (var side = -1; side <= 1; side += 2) {
       g.beginPath();
       for (var m = Math.floor(dist / PER); m * PER < dist + DRAW; m++) {
-        var s0 = m * PER - dist; var s1 = s0 + LEN; if (s1 < 0) continue; s0 = Math.max(s0, -.4); if (s0 > roadEnd) break; s1 = Math.min(s1, roadEnd);
+        var s0 = m * PER - dist; var s1 = s0 + LEN; if (s1 < 0) continue; s0 = Math.max(s0, -.4); if (s0 > visEnd) break; s1 = Math.min(s1, visEnd);
         var L = []; var R = [];
         for (var j = 0; j <= 6; j++) { var dd = s0 + (s1 - s0) * j / 6; var rw = rowAt(dd); var lw = rw.hw * .02; var c = rw.ct + side * rw.hw / 3; L.push([c - lw, rw.y]); R.push([c + lw, rw.y]); }
         g.moveTo(L[0][0], L[0][1]); for (var k = 1; k <= 6; k++) g.lineTo(L[k][0], L[k][1]); for (var k2 = 6; k2 >= 0; k2--) g.lineTo(R[k2][0], R[k2][1]); g.closePath();
@@ -1102,6 +1172,20 @@
       for (i = n - 1; i >= 0; i--) g.lineTo(rows[i].ct + rows[i].hw, rows[i].y);
       g.closePath(); g.fill();
     }
+    roadHaze(hz);
+  }
+  // The last stretch of road, its lines and its edges melt into the haze colour of the land, so the road has no end
+  // you can see: it runs into the haze like a real road on a hazy day.
+  function roadHaze(hz) {
+    var n = rows.length; if (n < 3) return;
+    var dEnd = rows[n - 1].d, i0 = 0; while (i0 < n - 1 && rows[i0].d < dEnd - FADE) i0++;
+    var yA = rows[i0].y, yB = rows[n - 1].y; if (yA - yB < 1) return;
+    var hg = g.createLinearGradient(0, yB, 0, yA); hg.addColorStop(0, hz); hg.addColorStop(.35, hz + 'b0'); hg.addColorStop(1, hz + '00');
+    g.fillStyle = hg; g.beginPath(); g.moveTo(rows[i0].ct - rows[i0].hw * 1.06, rows[i0].y);
+    for (var i = i0 + 1; i < n; i++) g.lineTo(rows[i].ct - rows[i].hw * 1.06, rows[i].y);
+    g.lineTo(rows[n - 1].ct, rows[n - 1].y - 1.5 * dpr);
+    for (i = n - 1; i >= i0; i--) g.lineTo(rows[i].ct + rows[i].hw * 1.06, rows[i].y);
+    g.closePath(); g.fill();
   }
 
   // Scenery comes in places, like a real drive: every 260 m the land is a village, a wood or open fields, with the
@@ -1120,6 +1204,7 @@
   function paceAt(pos) { var f = chapterAt(pos).frac; return f > .3 && f < .6 ? 1.35 : 1; }
   function sceneryGap(a, k, pos) { if (a.skyline || a.water) return rnd(k, 41) < .12; var z = zoneAt(pos); return rnd(k, 41) < (z === 'open' ? .62 : z === 'wood' ? .05 : .15); }
 
+  function underCar(ln, z) { for (var i = 0; i < traffic.length; i++) { var c = traffic[i]; if (!c.knock && Math.abs(c.laneF - ln) < .5 && z > c.z - 3.5 && z < c.z + 1.5) return true; } return false; } // a coin a car is driving over is hidden under it
   function drawWorld(S) {
     // collect roadside objects and traffic, draw far to near
     var items = []; var SP = 11;
@@ -1127,23 +1212,23 @@
     for (var n = n0; n <= n1; n++) {
       for (var sd = -1; sd <= 1; sd += 2) {
         var k = n * 2 + (sd > 0 ? 1 : 0);
-        var pos = n * SP + rnd(k, 42) * 6; if (sceneryGap(CHAPTERS[chapterAt(pos).idx], k, pos)) continue; var d = pos - dist; if (d < 4 || d > DRAW || bridgeAt(pos) > 0) continue;
+        var pos = n * SP + rnd(k, 42) * 6; if (sceneryGap(CHAPTERS[chapterAt(pos).idx], k, pos)) continue; var d = pos - dist; if (d < 4 || d > visEnd + 6 || bridgeAt(pos) > 0) continue;
         var ch = chapterAt(pos); var A = CHAPTERS[ch.idx]; var B = CHAPTERS[(ch.idx + 1) % CHAPTERS.length];
         var use = ch.frac > .88 && rnd(k, 43) < (ch.frac - .88) / .12 ? B : A;
         items.push({ d: d, kind: objectKind(use, k, pos), side: sd, k: k, lat: sd * (1.12 + rnd(k, 44) * .75), lit: Math.max(use.night, S.night * .5), snow: use.snow, S: use });
       }
     }
-    for (var pn = Math.floor((dist + 6) / 30); pn <= Math.floor((dist + DRAW) / 30); pn++) for (var ps = -1; ps <= 1; ps += 2) { var pd = pn * 30 - dist; if (pd > 4 && pd < DRAW && !bridgeAt(pn * 30)) items.push({ d: pd, kind: 'post', side: ps, k: pn * 2 + (ps > 0 ? 1 : 0), lat: ps * 1.1, lit: 0 }); }
+    for (var pn = Math.floor((dist + 6) / 30); pn <= Math.floor((dist + DRAW) / 30); pn++) for (var ps = -1; ps <= 1; ps += 2) { var pd = pn * 30 - dist; if (pd > 4 && pd < visEnd + 6 && !bridgeAt(pn * 30)) items.push({ d: pd, kind: 'post', side: ps, k: pn * 2 + (ps > 0 ? 1 : 0), lat: ps * 1.1, lit: 0 }); }
     for (var fn = Math.floor((dist + 30) / 23); fn <= Math.floor((dist + DRAW) / 23); fn++) { // a second, scattered band further out, so the middle distance is never bare
       for (var fs = -1; fs <= 1; fs += 2) {
         var fk = fn * 2 + (fs > 0 ? 1 : 0) + 9000; if (rnd(fk, 91) < .3) continue;
-        var fpos = fn * 23 + rnd(fk, 92) * 12, fd = fpos - dist; if (fd < 30 || fd > Math.min(DRAW, roadEnd + 40) || bridgeAt(fpos) > 0) continue;
+        var fpos = fn * 23 + rnd(fk, 92) * 12, fd = fpos - dist; if (fd < 30 || fd > visEnd + 6 || bridgeAt(fpos) > 0) continue;
         var fc = CHAPTERS[chapterAt(fpos).idx]; if (fc.water) continue; // the coast keeps its open sea
         items.push({ d: fd, kind: objectKind(fc, fk, fpos), side: fs, k: fk, lat: fs * (2.3 + rnd(fk, 93) * 3.8), lit: Math.max(fc.night, S.night * .5), snow: fc.snow, S: fc });
       }
     }
     for (var tn = Math.floor((dist + 6) / 40); tn <= Math.floor((dist + DRAW) / 40); tn++) { // telegraph poles along the country roads
-      var tpos = tn * 40, tci = chapterAt(tpos).idx, td = tpos - dist; if (tci > 3 || td < 3 || td > Math.min(DRAW, roadEnd + 6) || bridgeAt(tpos) > 0) continue;
+      var tpos = tn * 40, tci = chapterAt(tpos).idx, td = tpos - dist; if (tci > 3 || td < 3 || td > visEnd + 6 || bridgeAt(tpos) > 0) continue;
       items.push({ d: td, tpole: true, lat: 1.42, k: tn });
     }
     for (var wc = chapterAt(dist).i; wc <= chapterAt(dist + DRAW).i; wc++) { var wp = wheelPos(wc); if (wp != null && wp - dist > 4 && wp - dist < DRAW) items.push({ d: wp - dist, bigwheel: true }); }
@@ -1151,28 +1236,29 @@
     for (var mn = Math.floor((dist + 10) / MS); mn <= Math.floor((dist + DRAW) / MS); mn++) {
       for (var ms = -1; ms <= 1; ms += 2) {
         var mk = mn * 2 + (ms > 0 ? 1 : 0) + 500; if (rnd(mk, 51) < .3) continue;
-        var md = mn * MS + rnd(mk, 52) * 30 - dist; if (md < 10 || md > DRAW || bridgeAt(md + dist + 0) > 0 || bridgeAt(md + dist + 25) > 0) continue;
+        var md = mn * MS + rnd(mk, 52) * 30 - dist; if (md < 10 || md > visEnd + 6 || bridgeAt(md + dist + 0) > 0 || bridgeAt(md + dist + 25) > 0 || CHAPTERS[chapterAt(md + dist).idx].water) continue; // no sand mounds out on the sea
         items.push({ d: md, mound: true, lat: ms * (2.4 + rnd(mk, 53) * 3.5), size: 80 + rnd(mk, 54) * 160, k: mk });
       }
     }
     var cn; var ci;
     for (cn = Math.floor(dist / 90); cn <= Math.floor((dist + DRAW) / 90); cn++) {
       var ck = coinChunk(cn); if (!ck || nearStop(ck.start)) continue;
-      for (ci = 0; ci < ck.count; ci++) { var cd = ck.start + ci * 7 - dist; var cid = cn * 10 + ci; if (cd > 1.5 && cd < roadEnd && !collected[cid]) items.push({ d: cd, coin: true, lat: ck.lane * LANE, k: cid }); }
+      for (ci = 0; ci < ck.count; ci++) { var cd = ck.start + ci * 7 - dist; var cid = cn * 10 + ci; if (cd > 1.5 && cd < visEnd && !collected[cid] && !underCar(ck.lane, cd + dist)) items.push({ d: cd, coin: true, lat: ck.lane * LANE, k: cid }); }
     }
     for (var hn = Math.floor(dist / 600); hn <= Math.floor((dist + DRAW) / 600); hn++) {
       var hk = heartChunk(hn); if (!hk || nearStop(hk.at) || collected['h' + hn]) continue;
-      var hd = hk.at - dist; if (hd > 1.5 && hd < roadEnd) items.push({ d: hd, heart: true, lat: hk.lane * LANE, k: hn });
+      var hd = hk.at - dist; if (hd > 1.5 && hd < visEnd) items.push({ d: hd, heart: true, lat: hk.lane * LANE, k: hn });
     }
     if (tripMode === 'journey') {
-      REST_STOPS.concat([JOURNEY_CHAPTERS]).forEach(function (cl, i) { var ad = cl * chapterLen - dist; if (ad > 2 && ad < DRAW) items.push({ d: ad, arch: true, finish: i === REST_STOPS.length }); });
+      REST_STOPS.concat([JOURNEY_CHAPTERS]).forEach(function (cl, i) { var ad = cl * chapterLen - dist; if (ad > 2 && ad < visEnd + 6) items.push({ d: ad, arch: true, finish: i === REST_STOPS.length }); });
     }
-    traffic.forEach(function (c) { var d = c.z - dist; if (d > 1 && d < Math.min(DRAW, roadEnd + 4)) items.push({ d: d, car: c }); });
+    traffic.forEach(function (c) { var d = c.z - dist; if (d > 1 && d < visEnd + 4) items.push({ d: d, car: c }); });
     items.sort(function (a, b) { return b.d - a.d; });
     var rockC = mix(S.ground[1], '#7a6a5a', .5);
     var S2 = { night: S.night, rockC: rockC };
     nearItems = []; var drawItem = function (it) {
       var rw = rowAt(it.d); var p = rw.p; var y = rw.y;
+      var fa = it.bigwheel ? 1 : visA(it.d); if (fa <= .01) return; g.globalAlpha = fa; // everything fades in out of the haze together
       if (it.arch) {
         var as = p * (W / 230) * 1.35; var ac = xoAt(it.d); var ax0 = cx + (ac - 1.12 - camX) * p * RH; var ax1 = cx + (ac + 1.12 - camX) * p * RH; var ah = 96 * as;
         g.fillStyle = '#2a3350'; g.fillRect(ax0 - 4 * as, y - ah, 8 * as, ah); g.fillRect(ax1 - 4 * as, y - ah, 8 * as, ah);
@@ -1186,14 +1272,14 @@
         var ts = p * (W / 230) * 1.35, tx = cx + (xoAt(it.d) + it.lat - camX) * p * RH, ph = 70 * ts;
         g.fillStyle = mix('#6b4a32', S.fog, clamp(it.d / 300, 0, .6)); g.fillRect(tx - 1.8 * ts, y - ph, 3.6 * ts, ph); g.fillRect(tx - 11 * ts, y - ph + 6 * ts, 22 * ts, 2.4 * ts);
         g.fillStyle = '#e8e2d4'; [-9, 9].forEach(function (o) { g.fillRect(tx + o * ts - 1.2 * ts, y - ph + 3 * ts, 2.4 * ts, 3 * ts); });
-        var nd = it.d + 40; if (nd < Math.min(DRAW, roadEnd + 6)) {
+        var nd = it.d + 40; if (nd < visEnd + 6) {
           var nr = rowAt(nd), ns = nr.p * (W / 230) * 1.35, nx = cx + (xoAt(nd) + it.lat - camX) * nr.p * RH, ny = nr.y - 70 * ns;
           g.strokeStyle = 'rgba(40,36,40,' + (.75 * clamp((DRAW - it.d) / 120, 0, 1)) + ')'; g.lineWidth = Math.max(.8 * dpr, ts * .9);
           [-9, 9].forEach(function (o) { var x0 = tx + o * ts, y0 = y - ph + 3 * ts, x1 = nx + o * ns, y1 = ny + 3 * ns; g.beginPath(); g.moveTo(x0, y0); g.quadraticCurveTo((x0 + x1) / 2, (y0 + y1) / 2 + Math.abs(y0 - y1) * .25 + 4 * ts, x1, y1); g.stroke(); });
         }
         return;
       }
-      if (it.bigwheel) { var wR = 1.3 * rw.hw, wx = cx + (xoAt(it.d) - 2.5 - camX) * p * RH; /* smaller than life: true scale would not fit a portrait screen */ if (wx + wR > -W * .1 && wx - wR < W * 1.1) drawWheelAt(wx, y, wR, S, clamp((it.d - 30) / 300, 0, .55)); return; }
+      if (it.bigwheel) { var wR = 1.3 * rw.hw, wx = cx + (xoAt(it.d) + WHEEL_LAT - camX) * p * RH; /* smaller than life: true scale would not fit a portrait screen */ if (wx + wR > -W * .1 && wx - wR < W * 1.1) drawWheelAt(wx, y, wR, S, clamp((it.d - 30) / 300, 0, .55)); return; }
       if (it.heart) {
         var hx = cx + (xoAt(it.d) + it.lat - camX) * p * RH; var hs = p * (W / 230) * 1.35; var hy2 = y - (16 + Math.sin(tAnim * 3) * 2) * hs;
         glowDot(hx, hy2, 24 * hs, '#ff6b8a'); g.fillStyle = '#ff4d73'; g.beginPath(); g.moveTo(hx, hy2 + 9 * hs); g.bezierCurveTo(hx - 16 * hs, hy2 - 2 * hs, hx - 9 * hs, hy2 - 14 * hs, hx, hy2 - 6 * hs); g.bezierCurveTo(hx + 9 * hs, hy2 - 14 * hs, hx + 16 * hs, hy2 - 2 * hs, hx, hy2 + 9 * hs); g.fill();
@@ -1201,8 +1287,9 @@
         return;
       }
       if (it.coin) {
-        var kx = cx + (xoAt(it.d) + it.lat - camX) * p * RH; var cs = p * (W / 230) * 1.35; var cr = 8 * cs; var cw = Math.max(.15, Math.abs(Math.cos(tAnim * 3 + it.k * .6))) * cr; var cy = y - 14 * cs;
+        var kx = cx + (xoAt(it.d) + it.lat - camX) * p * RH; var cs = p * (W / 230) * 1.35; var cr = 8 * cs; var turn = Math.cos(tAnim * 2.2 + it.k * .6), cw = Math.max(.45, Math.abs(turn)) * cr; var cy = y - 14 * cs; // turns slowly and never goes edge-on, so it reads as a coin, not a pin
         glowDot(kx, cy, cr * 2.2, '#ffd166');
+        g.fillStyle = '#a86d08'; g.beginPath(); g.ellipse(kx + (turn < 0 ? -1 : 1) * cr * .16 * (1 - Math.abs(turn)), cy, cw, cr, 0, 0, TAU); g.fill(); // its thick rim, seen as it turns
         var cg = g.createLinearGradient(kx - cw, cy - cr, kx + cw, cy + cr); cg.addColorStop(0, '#fff2a8'); cg.addColorStop(.5, '#ffc933'); cg.addColorStop(1, '#c98a10');
         g.fillStyle = cg; g.beginPath(); g.ellipse(kx, cy, cw, cr, 0, 0, TAU); g.fill(); g.strokeStyle = '#b87a0c'; g.lineWidth = Math.max(1, cs * .8); g.stroke();
         return;
@@ -1216,15 +1303,15 @@
       }
       if (it.car) {
         var c = it.car; var x = cx + (xoAt(it.d) + (c.laneF + (c.knock || 0) * (c.kx || 0)) * LANE - camX) * p * RH; var w = p * RH * LANE * BODY;
-        if (S.night > .5) { glowDot(x, y, w * .7, '#ff2a4a'); }
+        if (S.night > .5) { g.save(); g.translate(x, y + w * .04); g.scale(1, .26); glowDot(0, 0, w * .62, '#ff2a4a'); g.restore(); } // tail lights reflected on the road, flat on the surface, not a glow under the car
         if (S.rain > .3) { var spg = g.createRadialGradient(x, y, 0, x, y, w * .75); spg.addColorStop(0, 'rgba(215,228,245,' + (.32 * S.rain) + ')'); spg.addColorStop(1, 'rgba(215,228,245,0)'); g.fillStyle = spg; g.beginPath(); g.ellipse(x, y - w * .05, w * .75, w * .22, 0, 0, TAU); g.fill(); } // spray off the tyres
-        if (c.hurt > 0) { glowDot(x, y - w * .3, w * 1.1, Math.sin(tAnim * 40) > 0 ? '#ff3b3b' : '#ffb347'); g.globalAlpha = clamp(c.hurt * 1.6, .25, 1); }
-        carRear(x, y, w, c.col, c.kind, { type: TYPE_OF[c.kind], brake: false, rot: c.rot, reflect: S.rain, spin: c.tread || 0, tail: '#ff3a3a', under: S.night > .85 ? c.col : null });
-        g.globalAlpha = 1;
+        if (c.hurt > 0) { glowDot(x, y - w * .3, w * 1.1, Math.sin(tAnim * 40) > 0 ? '#ff3b3b' : '#ffb347'); g.globalAlpha = fa * clamp(c.hurt * 1.6, .25, 1); }
+        carRear(x, y, w, c.col, c.kind, { type: TYPE_OF[c.kind], brake: false, rot: c.rot, reflect: S.rain, spin: c.tread || 0, tail: '#ff3a3a', under: null }); // no coloured underglow: it made traffic look like it floated
+        g.globalAlpha = fa;
         if (!c.knock) {
           var tw = w * (TYPE_W[TYPE_OF[c.kind]] || 1);
           if (c.lc && c.lc.t < .8 && Math.sin(tAnim * 16) > 0) glowDot(x + Math.sign(c.lc.to - c.lc.from) * tw * .44, y - tw * .3, tw * .16, '#ffb000'); // indicator
-          if (c.brakeT > 0 || (c.lc && c.lc.t < 0)) { glowDot(x - tw * .3, y - tw * .32, tw * .17, '#ff2a3a'); glowDot(x + tw * .3, y - tw * .32, tw * .17, '#ff2a3a'); } // brake lights
+          if (c.brakeT > 0) { /* only when it really slows, not while it signals */ glowDot(x - tw * .3, y - tw * .32, tw * .17, '#ff2a3a'); glowDot(x + tw * .3, y - tw * .32, tw * .17, '#ff2a3a'); } // brake lights
         }
         return;
       }
@@ -1235,6 +1322,7 @@
     };
     drawNear = function () { nearItems.forEach(drawItem); };
     items.forEach(function (it) { if (it.d >= PD) drawItem(it); else nearItems.push(it); }); // what is closer than the player is drawn after the player
+    g.globalAlpha = 1;
   }
   var nearItems = [], drawNear = function () {};
 
@@ -1250,7 +1338,9 @@
       var hl = g.createRadialGradient(0, 0, 0, 0, 0, W * .26); hl.addColorStop(0, 'rgba(255,244,200,.34)'); hl.addColorStop(1, 'rgba(255,244,200,0)');
       g.fillStyle = hl; g.beginPath(); g.arc(0, 0, W * .26, 0, TAU); g.fill(); g.restore();
     }
-    var x = pb.x; lastPB = { x: x, y: py, w: pw };
+    var x = pb.x; pw *= .9; lastPB = { x: x, y: py, w: pw }; // drawn a touch smaller than its lane, so it no longer fills a quarter of the screen
+    var csg = g.createRadialGradient(0, 0, 0, 0, 0, pw * .7); csg.addColorStop(0, 'rgba(0,0,0,.34)'); csg.addColorStop(1, 'rgba(0,0,0,0)'); // a soft shadow on the road ties it to the ground
+    g.save(); g.translate(x, pb.y); g.scale(1, .16); g.fillStyle = csg; g.beginPath(); g.arc(0, 0, pw * .7, 0, TAU); g.fill(); g.restore();
     g.save(); g.translate(x, py); g.transform(1, 0, -tilt, 1, 0, 0);
     var pc = PLAYER_CARS[prefs.car];
     carRear(0, 0, pw, pc.col, 'sport', { type: prefs.car, acc: pc.acc, px: 420, brake: braking, reflect: S.rain, spin: tread, under: S.night > .6 ? '#35e6ff' : null, tail: '#ff3355' });
@@ -1311,8 +1401,9 @@
     if (lightningT > 0) {
       var la = lightningT / .4;
       g.fillStyle = 'rgba(235,242,255,' + (.45 * la * (Math.sin(lightningT * 60) > -.3 ? 1 : .4)) + ')'; g.fillRect(0, 0, W, H);
-      g.strokeStyle = 'rgba(245,248,255,' + la + ')'; g.lineWidth = 3 * dpr; g.beginPath(); var bx0 = W * (.3 + rnd(Math.floor(tAnim), 91) * .4); g.moveTo(bx0, 0);
-      for (var bi = 1; bi < 8; bi++) g.lineTo(bx0 + (rnd(bi + Math.floor(tAnim), 92) - .5) * 60 * dpr, bi * hy / 8); g.stroke();
+      var seed = Math.floor(boltX * 997), pts = [[W * boltX, 0]]; // a jagged bolt from the clouds down to the hills, with one fork
+      for (var bi = 1; bi <= 9; bi++) pts.push([pts[bi - 1][0] + (rnd(seed + bi, 92) - .5) * 50 * dpr, bi * hyR / 9]);
+      [[9 * dpr, .25], [3 * dpr, 1]].forEach(function (st) { g.strokeStyle = 'rgba(235,242,255,' + la * st[1] + ')'; g.lineWidth = st[0]; g.lineJoin = 'round'; g.beginPath(); g.moveTo(pts[0][0], 0); for (var q = 1; q < pts.length; q++) g.lineTo(pts[q][0], pts[q][1]); g.moveTo(pts[3][0], pts[3][1]); for (q = 1; q <= 3; q++) g.lineTo(pts[3][0] + q * 14 * dpr * (rnd(seed, 93) < .5 ? -1 : 1), pts[3][1] + q * hyR / 14); g.stroke(); });
     }
     if (flashT > 0 && (mode === 'run' || mode === 'over')) { g.fillStyle = 'rgba(255,60,60,' + (.28 * flashT / .35) + ')'; g.fillRect(0, 0, W, H); }
     // Rain and snow come in three depths: many small slow drops far away, a few big fast ones close by. Streaks grow
@@ -1400,11 +1491,17 @@
 
   function render() {
     resize();
-    hy = H * .4; cx = W / 2; RH = W * (.9 + .035 * clamp((speed - 23) / 20, 0, 1)); camX = camS * LANE * .75; // the view widens a little with speed
-    ES = H * .02; e0 = elev(dist);
+    hy = H * .4; cx = W / 2; RH = W * .9; camX = camS * LANE * .75; // a fixed road width: widening it with speed made the whole view breathe
+    ES = H * .02;
+    // The camera rides on a soft spring over the hills instead of being glued to the road, and the horizon eases to
+    // where the hills ahead put it, so a rise in the distance no longer jolts the sky and the backdrop.
+    var nowR = window.performance.now(), dR = mode === 'run' && lastR ? Math.min(.05, (nowR - lastR) / 1000) : 0; lastR = nowR;
+    var eT = elev(dist); camE = dR ? camE + (eT - camE) * Math.min(1, dR * 6) : eT; e0 = camE;
     buildCurve();
-    hyR = hy - (elev(dist + DRAW * .8) - e0) * pOf(DRAW * .8) * ES * .7;
+    var hyT = -(elev(dist + DRAW * .8) - eT) * pOf(DRAW * .8) * ES * .7; hyOff = dR ? hyOff + (hyT - hyOff) * Math.min(1, dR * 1.5) : hyT; hyR = hy + hyOff;
     buildRows();
+    visEnd = !dR || roadEnd < visEnd ? roadEnd : Math.min(roadEnd, visEnd + 140 * dR);
+    while (rows.length > 3 && rows[rows.length - 1].d > visEnd + .01) rows.pop();
     var S = sceneAt(dist);
     g.save();
     if (Math.abs(camRoll) > 1.2e-3) { // bank the whole view about its centre; a small zoom keeps the corners covered
@@ -1579,7 +1676,8 @@
       c.canLc = false; c.blockedT = -3;
       var others = {}, n = 0;
       traffic.forEach(function (o) { if (o !== c && !o.knock && Math.abs(o.z - c.z) < 45) [o.lane, o.lc ? o.lc.to : o.lane].forEach(function (l) { if (!others[l]) { others[l] = 1; n++; } }); });
-      var opts = [-1, 1].map(function (dr) { return c.lane + dr; }).filter(function (l) { return l >= -1 && l <= 1 && !others[l] && (n + 1 <= 2); });
+      var cl = coinLanes(c.z - 10, c.z + 90);
+      var opts = [-1, 1].map(function (dr) { return c.lane + dr; }).filter(function (l) { return l >= -1 && l <= 1 && !others[l] && !cl[l] && (n + 1 <= 2); });
       if (opts.length) c.lc = { from: c.lane, to: opts[Math.floor(rand() * opts.length)], t: -.9 };
     }
     if (c.lc) {
@@ -1632,7 +1730,7 @@
     // Thunder follows the light: a strike you see is heard a moment later (closer strikes sooner); between strikes the sky
     // flickers faintly far away and a distant rumble follows. No thunder ever plays without a flash in Storm Pass.
     if (skyT > 0) skyT = Math.max(0, skyT - dt);
-    if (lastScene && lastScene.lightning > .5 && lightningT <= 0 && Math.random() < dt * .14) { lightningT = .4; au('event', 'thunder', { close: true, delay: .15 + Math.random() * 1.1 }); }
+    if (lastScene && lastScene.lightning > .5 && lightningT <= 0 && Math.random() < dt * .14) { lightningT = .4; boltX = .2 + Math.random() * .6; au('event', 'thunder', { close: true, delay: .15 + Math.random() * 1.1 }); }
     else if (lastScene && lastScene.lightning > .3 && skyT <= 0 && lightningT <= 0 && Math.random() < dt * .1) { skyT = .7; au('event', 'thunder', { close: false, delay: 1.2 + Math.random() * 2 }); }
     if (mode === 'menu') { dist += 20 * dt; return; }
     if (mode !== 'run') return;
@@ -1710,7 +1808,7 @@
   }
   var perf = { work: 0, gap: 0, worst: 0 }, FPS = params.get('fps') === '1'; // ?fps=1 shows how long a frame takes
   var FIXED = 1 / 120, acc = 0, prevS = null;
-  function snapPrev() { prevS = { dist: dist, lane: lane, camRoll: camRoll, susp: susp.y, roll: roll.y, camS: camS }; }
+  function snapPrev() { prevS = { dist: dist, lane: lane, camRoll: camRoll, susp: susp.y, roll: roll.y, camS: camS }; traffic.forEach(function (c) { c.pz = c.z; c.pl = c.laneF; }); }
   function frame(t) {
     if (last === null) last = t;
     var dt = Math.min(.05, (t - last) / 1000); last = t;
@@ -1722,7 +1820,10 @@
     while (acc >= FIXED) { snapPrev(); step(FIXED); acc -= FIXED; }
     var al = acc / FIXED, keep = { dist: dist, lane: lane, camRoll: camRoll, susp: susp.y, roll: roll.y, camS: camS };
     if (prevS) { dist = prevS.dist + (dist - prevS.dist) * al; lane = prevS.lane + (lane - prevS.lane) * al; camRoll = prevS.camRoll + (camRoll - prevS.camRoll) * al; susp.y = prevS.susp + (susp.y - prevS.susp) * al; roll.y = prevS.roll + (roll.y - prevS.roll) * al; camS = prevS.camS + (camS - prevS.camS) * al; }
+    // traffic is drawn between steps too, like the road, so other cars glide instead of stepping on 90 and 120 Hz screens
+    traffic.forEach(function (c) { c.kz = c.z; c.kl = c.laneF; if (prevS && c.pz != null) { c.z = c.pz + (c.z - c.pz) * al; c.laneF = c.pl + (c.laneF - c.pl) * al; } });
     lastScene = render();
+    traffic.forEach(function (c) { c.z = c.kz; c.laneF = c.kl; });
     dist = keep.dist; lane = keep.lane; camRoll = keep.camRoll; susp.y = keep.susp; roll.y = keep.roll; camS = keep.camS;
     var work = window.performance.now() - t0; // milliseconds spent on this frame (the budget is 16.7 at 60 fps)
     adaptQuality(dt);
@@ -1879,7 +1980,7 @@
         $('ov').hidden = true; lastScene = render(); return lastScene;
       },
       start: start, pause: pauseGame, resume: resumeGame, elev: elev, backToMenu: backToMenu,
-      teleport: function (d) { dist = d; nextSpawn = d + 300; nextStop = 0; while (nextStop < REST_STOPS.length && REST_STOPS[nextStop] * chapterLen <= d) nextStop++; lastChapter = chapterAt(d).i - 1; traffic = []; prevS = null; },
+      teleport: function (d) { dist = d; lastR = 0; nextSpawn = d + 300; nextStop = 0; while (nextStop < REST_STOPS.length && REST_STOPS[nextStop] * chapterLen <= d) nextStop++; lastChapter = chapterAt(d).i - 1; traffic = []; prevS = null; },
       addCar: function (ln, ahead, kind, canLc, v) { traffic.push({ id: ++carId, laneF: ln, lc: null, canLc: !!canLc, z: dist + ahead, lane: ln, v: v || 0, kind: kind || 'sedan', col: '#2563eb', passed: false, minGap: 9 }); },
       bridgeAt: function (pos) { return bridgeAt(pos); },
       bridges: function (from, to) { var out = []; for (var b = Math.floor((from - 320) / BRIDGE_EVERY); b <= Math.floor((to - 320) / BRIDGE_EVERY); b++) { var st = bridgeStart(b); if (st != null && st >= from && st <= to) out.push(st); } return out; },
