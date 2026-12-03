@@ -364,11 +364,13 @@
   function buildCurve() {
     var x = 0; var dx = 0;
     xo[0] = 0;
-    // Road rule: the centre of the road stays on screen at every distance. Each depth gets a soft limit (62% of the
-    // half-screen there), so an S-bend never swings the middle of the road out of view and back, which read as a fork.
-    var half = (W && RH) ? W * .5 / RH : .55;
-    for (var d = 1; d <= DRAW + 1; d++) { dx += curveAt(dist + d) * 1; x += dx * 1; var L = .62 * half * (1 + d * K); xo[d] = L * Math.tanh(x / L); }
+    // The road follows its bends for real; on a sharp bend it runs out past the side of the screen and the drawing
+    // stops there (buildRows), like a real road curving out of view. Pinning the far road on screen instead squeezed
+    // it into a thin strip climbing the screen edge.
+    for (var d = 1; d <= DRAW + 1; d++) { dx += curveAt(dist + d) * 1; x += dx * 1; xo[d] = x; }
   }
+  // The backdrop slides with the bend ahead, but only so far, so the hills never race sideways on a long bend.
+  function farX() { var L = 3; return L * Math.tanh(xoAt(DRAW * .8) / L); }
   function xoAt(d) { var i = clamp(Math.floor(d), 0, DRAW); var f = d - i; return lerp(xo[i], xo[Math.min(DRAW + 1, i + 1)], f); }
 
   var hy = 0; var cx = 0; var RH = 0; var camX = 0;
@@ -391,6 +393,7 @@
       if (r.y > prev - .3) { r.y = prev - .3; hid += d < 8 ? .35 : d < 30 ? .8 : d < 100 ? 1.6 : 3; } // this bit of road is behind a crest
       else if (hid > 2) break; // the road comes back into view beyond a crest or a dip: stop here, so the hill hides it instead of showing a second road beside the first
       prev = r.y; rows.push(r);
+      if (d > PD && (r.ct - r.hw * 1.1 > W || r.ct + r.hw * 1.1 < 0)) break; // the road has curved out past the side of the screen: stop, so an S-bend never brings a second road back into view
       d += d < 8 ? .35 : d < 30 ? .8 : d < 100 ? 1.6 : 3;
     }
     roadEnd = rows.length ? rows[rows.length - 1].d : DRAW;
@@ -635,7 +638,7 @@
   }
   function drawMoment(S, layer) {
     var M = momentAt(dist); if (!M) return;
-    var a = M.a, mu = momentMu(M), sh = -xoAt(DRAW * .8) * .12 * 30 * dpr; // the same sideways slide as the hills, for everything on the horizon
+    var a = M.a, mu = momentMu(M), sh = -farX() * .12 * 30 * dpr; // the same sideways slide as the hills, for everything on the horizon
     g.save(); g.globalAlpha = a;
     if (layer === 'back' && M.kind === 'balloons') { // a balloon festival lifting off from behind the hills, then up and away
       [['#ff8a7a', '#a52a2a'], ['#7adbd0', '#14665f'], ['#ffe08a', '#c07a10'], ['#b9a2ff', '#4b3aa8'], ['#ff9fd0', '#a8326e'], ['#9fe08a', '#2f7a2a']].forEach(function (c, i) {
@@ -882,7 +885,7 @@
     if (S.aurora > .02) drawAurora(S.aurora * .6, hy * .72, hy * .5); // the northern lights hang in curtains over the hills
     // ridges and the far skyline sit on the hill-shifted horizon
     drawMoment(S, 'back');
-    var far = xoAt(DRAW * .8) * .12; var hySaved = hy; hy = hyR;
+    var far = farX() * .12; var hySaved = hy; hy = hyR;
     for (var L = -1; L < 3; L++) { // L = -1 is a faint, slow range far behind the others
       var rc = L < 0 ? mix(S.ridge[0], S.fog, .55) : S.ridge[L];
       var amp = L < 0 ? H * .07 : H * (.05 + L * .012); var base = L < 0 ? hy - H * .03 : hy - H * .008 * (2 - L);
@@ -1035,7 +1038,7 @@
     var n = rows.length; if (n < 3) return;
     var y0 = hyR, y1 = rows[n - 1].y, bh = y1 - y0; if (bh < 3 * dpr) return;
     var A = CHAPTERS[chapterAt(dist + DRAW).idx], kind = S.water > .5 ? 'sea' : FAR_KIND[chapterAt(dist + DRAW).idx];
-    var sh = -xoAt(DRAW * .8) * .12 * 30 * dpr, hz = hazeC(S), span = W * 1.6;
+    var sh = -farX() * .12 * 30 * dpr, hz = hazeC(S), span = W * 1.6;
     g.save(); g.beginPath(); g.rect(0, y0 - 60 * dpr, W, bh + 60 * dpr + 2 * dpr); g.clip();
     if (kind === 'sea') {
       var sg = g.createLinearGradient(0, y0, 0, y1); sg.addColorStop(0, mix('#7fc3e0', S.fog, .5)); sg.addColorStop(1, mix('#6fb8dc', S.fog, .3));
@@ -1045,25 +1048,25 @@
         g.globalAlpha = .15 + .35 * Math.max(0, Math.sin(tAnim * 1.4 + q * 2.1)); g.fillRect(gx, gy, (6 + rnd(q, 34) * 14) * dpr * (gy - y0) / bh, Math.max(1, .8 * dpr)); }
       g.globalAlpha = 1;
     } else {
-      for (var j = 0; j < 3; j++) { // three rows, far to near, each a little bigger and less hazy
-        var yb = y0 + bh * (.28 + j * .3), fogT = .62 - j * .14, unit = (1.6 + j * 1.1) * dpr * clamp(bh / (40 * dpr), .5, 1.4);
+      for (var j = 0; j < 2; j++) { // two rows, far and nearer, each a little bigger and less hazy
+        var yb = y0 + bh * (.4 + j * .38), fogT = .6 - j * .16, unit = (1.6 + j * 1.1) * dpr * clamp(bh / (40 * dpr), .5, 1.4);
         var fieldC = mix(A.ground[j % 2], S.fog, fogT + .05), treeC = mix(kind === 'pines' || kind === 'snowpines' ? '#24412f' : mix(A.ground[1], '#2f5a34', .55), S.fog, fogT);
         if (kind === 'dunes') { fieldC = mix(['#e6c48e', '#d9b07a', '#c99a62'][j], S.fog, fogT); treeC = mix('#b98a55', S.fog, fogT); }
         if (kind === 'city') { fieldC = mix(A.ground[0], S.fog, fogT); treeC = mix(A.ridge ? A.ridge[1] : '#2a2a40', S.fog, fogT * .7); }
         g.fillStyle = fieldC; g.fillRect(0, yb, W, bh * .32 + 2); // a strip of fields
-        var step = (kind === 'city' ? 9 : 5 + j * 2) * dpr, off = (((sh * (.5 + j * .2)) % step) + step) % step;
+        var step = (kind === 'city' ? 9 : 4 + j * 2) * dpr, off = (((sh * (.5 + j * .2)) % step) + step) % step;
         for (var x = -step + off, k = Math.floor(-sh * (.5 + j * .2) / step) - 1; x < W + step; x += step, k++) {
           var r = rnd(k * 3 + j, 35);
           if (kind === 'city') { if (r < .2) continue; var bh2 = unit * (2 + r * 6); g.fillStyle = treeC; g.fillRect(x, yb - bh2, step - 1.5 * dpr, bh2 + 1);
             if (S.night > .4 && r > .45) { g.fillStyle = 'rgba(255,224,130,' + (.5 - j * .1) + ')'; g.fillRect(x + step * .3, yb - bh2 * .6, Math.max(1, dpr), Math.max(1, dpr)); } continue; }
           if (kind === 'dunes') { g.fillStyle = treeC; g.beginPath(); g.ellipse(x, yb + 1, step * 1.4, unit * (1 + r * 1.6), 0, Math.PI, 0); g.fill(); if (r > .8) { g.fillStyle = mix('#5e7a3a', S.fog, fogT); g.fillRect(x, yb - unit * 2.2, Math.max(1, dpr * .8), unit * 2.2); } continue; }
           if (r < .22) continue; // gaps where the fields show through
-          var tr = unit * (.8 + r * .7);
-          if (kind === 'pines' || kind === 'snowpines') { g.fillStyle = treeC; g.beginPath(); g.moveTo(x - tr * .8, yb + 1); g.lineTo(x, yb - tr * 2.6); g.lineTo(x + tr * .8, yb + 1); g.fill();
-            if (kind === 'snowpines') { g.fillStyle = mix('#eef4fa', S.fog, fogT * .6); g.beginPath(); g.moveTo(x - tr * .35, yb - tr * 1.5); g.lineTo(x, yb - tr * 2.6); g.lineTo(x + tr * .35, yb - tr * 1.5); g.fill(); } continue; }
+          var tr = step * (.75 + r * .6) * clamp(bh / (40 * dpr), .6, 1.3), ty = yb + (rnd(k * 3 + j, 36) - .5) * tr * .5; // clumps overlap into a tree line, not a string of beads
+          if (kind === 'pines' || kind === 'snowpines') { g.fillStyle = treeC; g.beginPath(); g.moveTo(x - tr * .8, ty + 1); g.lineTo(x, ty - tr * 2.6); g.lineTo(x + tr * .8, ty + 1); g.fill();
+            if (kind === 'snowpines') { g.fillStyle = mix('#eef4fa', S.fog, fogT * .6); g.beginPath(); g.moveTo(x - tr * .35, ty - tr * 1.5); g.lineTo(x, ty - tr * 2.6); g.lineTo(x + tr * .35, ty - tr * 1.5); g.fill(); } continue; }
           g.fillStyle = kind === 'blossom' && r > .62 ? mix('#f4a6c6', S.fog, fogT) : kind === 'orchard' && r > .6 ? mix(['#d9822b', '#e0b24a'][k & 1], S.fog, fogT) : treeC;
-          g.beginPath(); g.arc(x, yb - tr * .7, tr, 0, TAU); g.fill();
-          if (r > .93 && j > 0 && kind !== 'orchard') { g.fillStyle = mix('#efe4cf', S.fog, fogT); g.fillRect(x + tr, yb - tr * 1.2, tr * 1.6, tr * 1.2); g.fillStyle = mix('#b5532f', S.fog, fogT); g.beginPath(); g.moveTo(x + tr * .8, yb - tr * 1.2); g.lineTo(x + tr * 1.8, yb - tr * 2); g.lineTo(x + tr * 2.8, yb - tr * 1.2); g.fill(); } // a farmhouse now and then
+          g.beginPath(); g.arc(x, ty - tr * .7, tr, 0, TAU); g.fill();
+          if (r > .93 && j > 0 && kind !== 'orchard') { g.fillStyle = mix('#efe4cf', S.fog, fogT); g.fillRect(x + tr, ty - tr * 1.2, tr * 1.6, tr * 1.2); g.fillStyle = mix('#b5532f', S.fog, fogT); g.beginPath(); g.moveTo(x + tr * .8, ty - tr * 1.2); g.lineTo(x + tr * 1.8, ty - tr * 2); g.lineTo(x + tr * 2.8, ty - tr * 1.2); g.fill(); } // a farmhouse now and then
         }
       }
       var hg = g.createLinearGradient(0, y0, 0, y1); hg.addColorStop(0, hz); hg.addColorStop(.45, hz + '99'); hg.addColorStop(1, hz + '33'); // the haze lies over it all
@@ -1111,8 +1114,8 @@
   // and nothing flickers as it scrolls.
   function drawRoad(S) {
     var n = rows.length; if (n < 3) return;
-    var rg = g.createLinearGradient(0, rows[n - 1].y, 0, H), hz = hazeC(S), yF = rowAt(Math.max(1, rows[n - 1].d - FADE)).y;
-    rg.addColorStop(0, mix(S.road, hz, .8)); rg.addColorStop(clamp((yF - rows[n - 1].y) / (H - rows[n - 1].y), .01, .9), mix(S.road, S.fog, .45)); rg.addColorStop(1, S.road);
+    var yD = rowAt(DRAW).y, rg = g.createLinearGradient(0, yD, 0, H), hz = hazeC(S), yF = rowAt(DRAW - FADE).y;
+    rg.addColorStop(0, mix(S.road, hz, .8)); rg.addColorStop(clamp((yF - yD) / (H - yD), .01, .9), mix(S.road, S.fog, .45)); rg.addColorStop(1, S.road);
     g.fillStyle = rg; g.beginPath(); g.moveTo(rows[0].ct - rows[0].hw, rows[0].y);
     var i;
     for (i = 1; i < n; i++) g.lineTo(rows[i].ct - rows[i].hw, rows[i].y);
@@ -1174,12 +1177,13 @@
     }
     roadHaze(hz);
   }
-  // The last stretch of road, its lines and its edges melt into the haze colour of the land, so the road has no end
-  // you can see: it runs into the haze like a real road on a hazy day.
+  // The last stretch of road before the draw distance, its lines and its edges melt into the haze colour of the land,
+  // so the road has no end you can see. It goes by true distance: a road that curves out of view or drops behind a
+  // crest nearer than that is not hazed.
   function roadHaze(hz) {
-    var n = rows.length; if (n < 3) return;
-    var dEnd = rows[n - 1].d, i0 = 0; while (i0 < n - 1 && rows[i0].d < dEnd - FADE) i0++;
-    var yA = rows[i0].y, yB = rows[n - 1].y; if (yA - yB < 1) return;
+    var n = rows.length; if (n < 3 || rows[n - 1].d < DRAW - FADE) return;
+    var i0 = 0; while (i0 < n - 1 && rows[i0].d < DRAW - FADE) i0++;
+    var yA = rowAt(DRAW - FADE).y, yB = rowAt(DRAW).y; if (yA - yB < 1) return;
     var hg = g.createLinearGradient(0, yB, 0, yA); hg.addColorStop(0, hz); hg.addColorStop(.35, hz + 'b0'); hg.addColorStop(1, hz + '00');
     g.fillStyle = hg; g.beginPath(); g.moveTo(rows[i0].ct - rows[i0].hw * 1.06, rows[i0].y);
     for (var i = i0 + 1; i < n; i++) g.lineTo(rows[i].ct - rows[i].hw * 1.06, rows[i].y);
